@@ -1,0 +1,371 @@
+---
+/**
+ * Faq — frequently asked questions accordion.
+ *
+ * Accessibility & UX choices:
+ *  - Uses native <details>/<summary> so keyboard activation, focus
+ *    management and screen-reader semantics work for free.
+ *  - Multiple items can be open simultaneously (no grouping `name`).
+ *  - All items start closed.
+ *  - Smooth open/close height animation via the `grid-template-rows: 0fr → 1fr`
+ *    trick, driven by a tiny script that intercepts the click to keep
+ *    `[open]` and the visual transition in sync across browsers.
+ *  - `prefers-reduced-motion` short-circuits the script and CSS so the
+ *    state change is instant.
+ *  - Hover/focus states give clear feedback on closed cards (border tint
+ *    + chevron pill brightens) — consistent with the rest of the
+ *    glassmorphism system without lifting the card on hover (would feel
+ *    awkward when you're about to click to expand it in place).
+ */
+import { t, getLang } from '../../i18n/ui';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const faq = tt.faq;
+---
+
+<section class="section faq-section" id="faq">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow={faq.eyebrow}
+      title={faq.title}
+      subtitle={faq.subtitle}
+    />
+
+    <div class="faq-list">
+      {faq.items.map((item, i) => (
+        <details class="faq-item glass" data-faq-item data-reveal style={`--i: ${i}`}>
+          <summary class="faq-summary">
+            <span class="faq-question">{item.q}</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <Icon name="chevron-down" size={14} />
+            </span>
+          </summary>
+          <div class="faq-answer-wrap" data-faq-wrap>
+            <div class="faq-answer-inner">
+              <div class="faq-divider" aria-hidden="true"></div>
+              <p class="faq-answer">{item.a}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="faq-cta" data-reveal>
+      <p class="faq-cta-text">{faq.ctaText}</p>
+      <a
+        class="faq-cta-link"
+        href={faq.ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {faq.ctaLabel}
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section { scroll-margin-top: var(--nav-height); }
+
+  /* =========================================================
+     LIST
+     Narrower column for ideal reading line-length (~760px).
+     ========================================================= */
+  .faq-list {
+    max-width: 760px;
+    margin-inline: auto;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  /* =========================================================
+     CARD (the <details> itself uses .glass)
+     Compact closed-state height, generous touch target.
+     ========================================================= */
+  .faq-item {
+    border-radius: var(--radius-glass, 1.25rem);
+    overflow: hidden;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  /* Hover/focus on a CLOSED card: brighten border + soft glow.
+     We intentionally don't translate the card (would feel jumpy
+     when its height is about to change). */
+  .faq-item:not([open]):hover,
+  .faq-item:not([open]):focus-within {
+    border-color: rgba(255, 107, 0, 0.35);
+    box-shadow:
+      var(--shadow-glass),
+      0 0 0 1px rgba(255, 107, 0, 0.08),
+      0 8px 28px -16px rgba(255, 107, 0, 0.35);
+  }
+
+  /* Open card gets a clearer accent border + halo so the user
+     immediately sees which item is expanded. */
+  .faq-item[open] {
+    border-color: rgba(255, 107, 0, 0.45);
+    box-shadow:
+      var(--shadow-glass),
+      0 0 0 1px rgba(255, 107, 0, 0.12),
+      0 12px 36px -18px rgba(255, 107, 0, 0.4);
+  }
+
+  /* =========================================================
+     SUMMARY (the click/keyboard target)
+     Tight vertical padding when closed → low silhouette.
+     ========================================================= */
+  .faq-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.25rem;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .faq-summary::-webkit-details-marker { display: none; }
+  .faq-summary::marker { content: ''; }
+
+  .faq-summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .faq-question {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-foreground);
+    letter-spacing: -0.005em;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  @media (min-width: 720px) {
+    .faq-question { font-size: 1.04rem; }
+  }
+  .faq-item:not([open]):hover .faq-question {
+    color: var(--color-accent);
+  }
+
+  /* Smaller, more refined chevron pill (was 32px → now 28px). */
+  .faq-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(255, 107, 0, 0.08);
+    border: 1px solid rgba(255, 107, 0, 0.25);
+    color: var(--color-accent);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+  .faq-item:hover .faq-chevron,
+  .faq-item:focus-within .faq-chevron {
+    background: rgba(255, 107, 0, 0.16);
+    border-color: rgba(255, 107, 0, 0.45);
+  }
+  /* Chevron rotation is gated on a JS-controlled class (NOT on the
+     [open] attribute) so it can rotate back the moment the close
+     gesture starts, instead of waiting until the height animation
+     finishes and [open] is finally removed. That avoids the
+     "shrink → pause → chevron snaps back" two-step on close. */
+  .faq-item.is-expanded .faq-chevron { transform: rotate(180deg); }
+
+  /* =========================================================
+     ANSWER (height-animated wrapper + content)
+     We transition explicit `height` (set in JS from
+     scrollHeight) instead of `grid-template-rows: 0fr → 1fr`.
+     The grid trick interpolates inconsistently across browsers
+     and produced a visible "shrink → pause → finish" two-step
+     when closing. Animating `height` in pixels is rock-solid.
+     ========================================================= */
+  .faq-answer-wrap {
+    height: 0;
+    overflow: hidden;
+    transition: height 280ms var(--ease-out);
+    will-change: height;
+  }
+  .faq-answer-inner {
+    padding: 0 1.25rem 1.1rem;
+  }
+
+  /* Subtle divider between the question and the answer body —
+     adds the visual "breath" requested for hierarchy. */
+  .faq-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 107, 0, 0) 0%,
+      rgba(255, 255, 255, 0.08) 12%,
+      rgba(255, 255, 255, 0.08) 88%,
+      rgba(255, 107, 0, 0) 100%
+    );
+    margin-bottom: 0.85rem;
+  }
+
+  .faq-answer {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Subtle fade-in on the answer text once the wrapper has expanded.
+     This is independent from the height transition so the text doesn't
+     pop in at full opacity while the card is still growing. */
+  .faq-item[open] .faq-answer-inner > * {
+    animation: faq-fade-in 320ms var(--ease-out) both;
+  }
+  @keyframes faq-fade-in {
+    from { opacity: 0; transform: translateY(-2px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================================================
+     BOTTOM CTA — discreet single-line invitation to WhatsApp.
+     ========================================================= */
+  .faq-cta {
+    margin-top: 2.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .faq-cta-text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-muted-foreground);
+  }
+  .faq-cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 107, 0, 0.4);
+    text-underline-offset: 4px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .faq-cta-link:hover { color: var(--color-foreground); }
+
+  /* =========================================================
+     REDUCED MOTION
+     Skip the chevron rotation transition, the height animation,
+     and the answer fade-in. State changes still happen instantly.
+     ========================================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .faq-chevron,
+    .faq-answer-wrap { transition: none; }
+    /* In reduced-motion we skip the JS height controller, so let
+       the native [open] state drive visibility directly. */
+    .faq-answer-wrap { height: auto; }
+    .faq-item:not([open]) .faq-answer-wrap { height: 0; }
+    .faq-item[open] .faq-answer-inner > * { animation: none; }
+  }
+</style>
+
+<script>
+  // --- Smooth open/close controller for <details> -------------
+  // Native <details> toggles `[open]` instantly; on `[open]=false`
+  // browsers stop rendering the content, which kills our CSS height
+  // transition. We intercept the click on <summary> so we can:
+  //   - opening: add `[open]` first, then on next frame let the
+  //     CSS transition (0fr → 1fr) play.
+  //   - closing: animate the wrapper back to 0fr first, and only
+  //     remove `[open]` when the transition ends.
+  // Keyboard activation (Enter / Space) also fires `click`, so this
+  // works for keyboard users too.
+  const DURATION = 280; // keep in sync with the CSS transition.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]');
+
+  items.forEach((item) => {
+    const summary = item.querySelector<HTMLElement>('summary');
+    const wrap = item.querySelector<HTMLElement>('[data-faq-wrap]');
+    if (!summary || !wrap) return;
+
+    // Track the in-flight timeout so a quick re-click cancels it
+    // cleanly instead of removing/re-adding [open] mid-transition.
+    let pending: number | null = null;
+    const cancelPending = () => {
+      if (pending !== null) {
+        window.clearTimeout(pending);
+        pending = null;
+      }
+    };
+
+    summary.addEventListener('click', (e) => {
+      // Reduced motion: let the browser do its instant toggle and
+      // keep the chevron class in sync afterwards.
+      if (reduced) {
+        // Defer to next tick so [open] reflects the post-toggle state.
+        requestAnimationFrame(() => {
+          item.classList.toggle('is-expanded', item.hasAttribute('open'));
+        });
+        return;
+      }
+
+      e.preventDefault();
+      cancelPending();
+      const isOpen = item.hasAttribute('open');
+
+      if (isOpen) {
+        // === CLOSE ============================================
+        // 1. Rotate the chevron back IMMEDIATELY (same frame as
+        //    the height shrink → no perceptible two-step).
+        item.classList.remove('is-expanded');
+        // 2. Pin the current pixel height (we may currently be
+        //    `height: auto` from the previous open animation's
+        //    settle step), then on next frame collapse to 0.
+        const startHeight = wrap.scrollHeight;
+        wrap.style.height = startHeight + 'px';
+        wrap.getBoundingClientRect(); // force layout flush
+        requestAnimationFrame(() => {
+          wrap.style.height = '0px';
+        });
+        // 3. After the transition finishes, drop [open] for the
+        //    accessibility tree and clear the inline override.
+        pending = window.setTimeout(() => {
+          item.removeAttribute('open');
+          wrap.style.height = '';
+          pending = null;
+        }, DURATION);
+      } else {
+        // === OPEN =============================================
+        // 1. Add [open] so the content is rendered and measurable.
+        item.setAttribute('open', '');
+        wrap.style.height = '0px';
+        wrap.getBoundingClientRect(); // force layout flush
+        // 2. Next frame: rotate the chevron AND grow to scrollHeight.
+        requestAnimationFrame(() => {
+          item.classList.add('is-expanded');
+          const target = wrap.scrollHeight;
+          wrap.style.height = target + 'px';
+          // 3. After the transition, switch to `auto` so the panel
+          //    can reflow if the viewport changes while open.
+          pending = window.setTimeout(() => {
+            wrap.style.height = 'auto';
+            pending = null;
+          }, DURATION);
+        });
+      }
+    });
+  });
+</script>

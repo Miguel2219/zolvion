@@ -1,0 +1,105 @@
+/* ============================================================
+   Zolvion — Animations
+   Lightweight scroll-reveal + ambient motion. GPU-friendly:
+   only `transform` and `opacity` are animated.
+   ============================================================ */
+
+/* ---------- Scroll reveal ---------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+[data-reveal='fade'] { transform: none; }
+[data-reveal='left'] { transform: translateX(-28px); }
+[data-reveal='right'] { transform: translateX(28px); }
+[data-reveal='scale'] { transform: scale(0.96); }
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Stagger — applied via CSS variable --i (index) on parents */
+[data-reveal][style*='--i'] {
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* ---------- Ambient animations ----------------------------- */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4); }
+  50%      { box-shadow: 0 0 0 18px rgba(255, 107, 0, 0); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.animate-float      { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+.animate-bounce-soft{ animation: bounce-soft 2s ease-in-out infinite; }
+
+/* ---------- Gradient border (orb / cards) ------------------ */
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--brand-orange) 0%,
+    transparent 40%,
+    transparent 60%,
+    var(--brand-orange) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  z-index: -1;
+  pointer-events: none;
+}
+.gradient-border:hover::before { opacity: 1; }
+
+/* ---------- Reduced motion --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-bounce-soft {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}

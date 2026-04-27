@@ -1,0 +1,573 @@
+---
+/**
+ * Contact — form + alt channels (WhatsApp, email).
+ * Form fields per brief: name, company, email, message.
+ * The form is a basic mailto fallback; wire it to a backend
+ * (e.g. Formspree, Resend) when ready.
+ */
+import { t, getLang } from '../../i18n/ui';
+import { buildWhatsAppHref, CONTACT_FORM_ENDPOINT } from '../../config/contact';
+import SectionHeader from '../ui/SectionHeader.astro';
+import GlassCard from '../ui/GlassCard.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+
+const whatsappGreeting =
+  lang === 'es'
+    ? 'Hola Zolvion, quiero agendar una consulta.'
+    : "Hi Zolvion, I'd like to book a consultation.";
+const whatsappHref = buildWhatsAppHref(whatsappGreeting);
+---
+
+<section class="section contact-section" id="contacto">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow={tt.contact.eyebrow}
+      title={tt.contact.title}
+      subtitle={tt.contact.subtitle}
+    />
+
+    <div class="contact-layout">
+      <GlassCard padding="lg" class="contact-form-card" data-reveal>
+        <form
+          class="contact-form"
+          data-contact-form
+          data-endpoint={CONTACT_FORM_ENDPOINT}
+          method="POST"
+          action={CONTACT_FORM_ENDPOINT}
+          novalidate
+        >
+          <div class="field-row">
+            <div class="field-group">
+              <label class="label" for="cf-name">
+                {tt.contact.form.name} <span class="req">*</span>
+              </label>
+              <input
+                id="cf-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                class="field"
+                placeholder={tt.contact.form.namePlaceholder}
+                aria-describedby="cf-name-error"
+                data-error-required={tt.contact.form.errors.name}
+              />
+              <p class="field-error" id="cf-name-error" data-field-error="cf-name" aria-live="polite"></p>
+            </div>
+            <div class="field-group">
+              <label class="label" for="cf-company">
+                {tt.contact.form.company}
+              </label>
+              <input
+                id="cf-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                class="field"
+                placeholder={tt.contact.form.companyPlaceholder}
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="label" for="cf-email">
+              {tt.contact.form.email} <span class="req">*</span>
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              class="field"
+              placeholder={tt.contact.form.emailPlaceholder}
+              aria-describedby="cf-email-error"
+              data-error-required={tt.contact.form.errors.emailMissing}
+              data-error-format={tt.contact.form.errors.emailFormat}
+            />
+            <p class="field-error" id="cf-email-error" data-field-error="cf-email" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label class="label" for="cf-message">
+              {tt.contact.form.message} <span class="req">*</span>
+            </label>
+            <textarea
+              id="cf-message"
+              name="message"
+              required
+              class="field"
+              placeholder={tt.contact.form.messagePlaceholder}
+              aria-describedby="cf-message-error"
+              data-error-required={tt.contact.form.errors.message}
+            ></textarea>
+            <p class="field-error" id="cf-message-error" data-field-error="cf-message" aria-live="polite"></p>
+          </div>
+
+          <div class="form-footer">
+            <p class="form-note" data-form-status aria-live="polite" data-error-summary={tt.contact.form.errors.summary}></p>
+            <Button type="submit" variant="primary">
+              {tt.contact.form.submit}
+              <Icon name="arrow-right" size={16} />
+            </Button>
+          </div>
+        </form>
+      </GlassCard>
+
+      <aside class="contact-alt" data-reveal style="--i: 1">
+        <GlassCard padding="lg" class="contact-alt-card" style="backdrop-filter: none; -webkit-backdrop-filter: none;">
+          <h3 class="contact-alt-title">{tt.contact.alt.title}</h3>
+          <ul class="contact-alt-list">
+            <li>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="contact-alt-link">
+                <span class="contact-alt-icon" style="background: rgba(37, 211, 102, 0.15); color: var(--color-whatsapp); border-color: rgba(37, 211, 102, 0.35);">
+                  <Icon name="message-circle" size={18} />
+                </span>
+                <div>
+                  <span class="contact-alt-label">{tt.contact.alt.whatsapp}</span>
+                  <span class="contact-alt-value">+57 · WhatsApp</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${tt.contact.alt.email}`}
+                class="contact-alt-link"
+                data-copy-email={tt.contact.alt.email}
+                data-copy-feedback={tt.contact.alt.emailCopied}
+              >
+                <span class="contact-alt-icon">
+                  <Icon name="mail" size={18} />
+                </span>
+                <div class="contact-alt-textcol">
+                  <span class="contact-alt-label">Email</span>
+                  <span class="contact-alt-value">{tt.contact.alt.email}</span>
+                </div>
+                <span class="contact-alt-copy-feedback" aria-live="polite"></span>
+              </a>
+            </li>
+          </ul>
+        </GlassCard>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 960px) {
+    .contact-layout { grid-template-columns: 1.3fr 1fr; gap: 1.5rem; }
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .field-row {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .field-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .req { color: var(--color-accent); }
+
+  /* Per-field error message — sits directly under each input.
+     Empty by default; populated by the script when the user submits
+     with an invalid value. Soft red, small type, no border so it
+     doesn't compete with the field. The input itself flips to
+     `.is-invalid` and gets an accent-red border so the visual cue
+     and the message live together. */
+  .field-error {
+    margin: 0;
+    min-height: 1.1rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: #ff7b7b;
+  }
+  .field-error:empty { display: none; }
+  .field.is-invalid {
+    border-color: rgba(255, 123, 123, 0.6);
+    background: rgba(255, 123, 123, 0.04);
+  }
+  .field.is-invalid:focus-visible {
+    outline-color: #ff7b7b;
+  }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+  }
+  .form-note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-muted-foreground);
+  }
+  .form-note[data-state='success'] { color: var(--color-success); }
+  .form-note[data-state='error'] { color: #ff7b7b; }
+
+  /* Informational card — backdrop-filter REMOVED to kill the
+     shimmer. The browser re-composites backdrop-filter on any
+     nearby cursor movement or child repaint; the resulting
+     blur recalculation reads as a hover shadow on the card.
+
+     Replacement strategy: a two-layer solid-ish background that
+     mimics the frosted look without any filter:
+       · Top layer  — the same 135° white highlight as .glass,
+                       so the diagonal glass sheen is preserved.
+       · Base layer — opaque var(--night-600), slightly lighter
+                       than the section's --night-800 body so the
+                       card still feels lifted above its surface.
+     The .glass::after 1px top hairline also still works and sells
+     the glass family without needing the filter. */
+  .contact-alt-card,
+  .contact-alt-card:hover,
+  .contact-alt-card:focus-within {
+    transform: none;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.02) 55%,
+        rgba(255, 255, 255, 0) 100%
+      ),
+      var(--night-600);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+  .contact-alt-card {
+    transition: none;
+  }
+
+  .contact-alt-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1.2rem;
+    color: var(--color-foreground);
+  }
+  .contact-alt-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .contact-alt-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 1rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--color-border);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+  .contact-alt-link:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-accent);
+    transform: translateX(2px);
+  }
+
+  /* Push feedback chip to the right end of the row. */
+  .contact-alt-textcol { flex: 1; }
+
+  /* "¡Email copiado!" feedback — appears briefly when the email
+     link is clicked. mailto: links don't always open a mail
+     client (most users browse Gmail in the web), so the click
+     also copies the address to clipboard as a guaranteed action.
+     This chip confirms it happened. */
+  .contact-alt-copy-feedback {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background: rgba(255, 107, 0, 0.12);
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(4px);
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+  .contact-alt-copy-feedback:empty { display: none; }
+  .contact-alt-copy-feedback.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .contact-alt-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 107, 0, 0.12);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+  .contact-alt-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+  .contact-alt-value {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground);
+  }
+</style>
+
+<script>
+  /**
+   * Contact form — per-field inline validation.
+   *
+   * Replaces the previous one-string generic error + native
+   * `reportValidity()` popup. Each required field now carries
+   * `data-error-required` (and `data-error-format` for email) with
+   * specific copy in the active language; on submit, every invalid
+   * field surfaces its own message under itself, the input flips to
+   * `.is-invalid`, and the form-level note shows a brief summary
+   * pointing the user upward. First-blur after the first failed
+   * submit clears the field's error if it now validates.
+   */
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  // --- Email link: copy-to-clipboard, never trigger mailto ---
+  // mailto: links open the OS "pick a mail client" dialog on
+  // Windows when no default mail handler is set, which is most
+  // desktop users in our market (they live in Gmail-in-the-web).
+  // The dialog is hostile UX. So: intercept the click, copy the
+  // email to clipboard, show inline "¡Copiado!" feedback, and
+  // suppress the mailto entirely. If clipboard fails (insecure
+  // context, blocked permission), fall through to mailto as a
+  // last resort.
+  //
+  // CRITICAL: e.preventDefault() must be called BEFORE the await
+  // — once the event handler yields to the browser, the mailto
+  // navigation has already started (you can't preventDefault a
+  // navigation that's already in flight).
+  const emailLinks = document.querySelectorAll<HTMLAnchorElement>('[data-copy-email]');
+  emailLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const email = link.dataset.copyEmail;
+      const feedbackText = link.dataset.copyFeedback ?? 'Copied!';
+      const feedbackEl = link.querySelector<HTMLSpanElement>('.contact-alt-copy-feedback');
+      if (!email) return;
+
+      // No clipboard API → let mailto do its native thing.
+      if (!navigator.clipboard) return;
+
+      // Block the mailto BEFORE awaiting clipboard, otherwise the
+      // browser/OS opens the mail-handler dialog regardless.
+      e.preventDefault();
+
+      navigator.clipboard.writeText(email).then(
+        () => {
+          if (!feedbackEl) return;
+          feedbackEl.textContent = feedbackText;
+          feedbackEl.classList.add('is-visible');
+          window.setTimeout(() => {
+            feedbackEl.classList.remove('is-visible');
+            window.setTimeout(() => {
+              feedbackEl.textContent = '';
+            }, 250);
+          }, 1800);
+        },
+        () => {
+          // Clipboard write failed (rare). Fall back to native
+          // mailto by manually navigating — at this point the user
+          // has clicked, we owe them an action.
+          window.location.href = link.href;
+        }
+      );
+    });
+  });
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLParagraphElement>('[data-form-status]');
+    const summaryMsg = status?.dataset.errorSummary ?? '';
+    const successMsg = document.documentElement.lang === 'en'
+      ? "Thanks! We'll get back to you shortly."
+      : '¡Gracias! Te responderemos pronto.';
+
+    let liveValidate = false; // becomes true after the first failed submit
+
+    const errorElFor = (id: string) =>
+      form.querySelector<HTMLParagraphElement>(`[data-field-error="${id}"]`);
+
+    const showFieldError = (field: Field, message: string) => {
+      field.classList.add('is-invalid');
+      field.setAttribute('aria-invalid', 'true');
+      const target = errorElFor(field.id);
+      if (target) target.textContent = message;
+    };
+
+    const clearFieldError = (field: Field) => {
+      field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
+      const target = errorElFor(field.id);
+      if (target) target.textContent = '';
+    };
+
+    /**
+     * Returns the right error message for the field's current state,
+     * or '' if the field is valid. Reads the messages from data-*
+     * attrs so all i18n stays in the markup (i18n keys above).
+     */
+    const validateField = (field: Field): string => {
+      const v = field.validity;
+      if (v.valid) return '';
+      if (v.valueMissing) return field.dataset.errorRequired ?? '';
+      if (v.typeMismatch || v.patternMismatch) {
+        return field.dataset.errorFormat ?? field.dataset.errorRequired ?? '';
+      }
+      return field.dataset.errorRequired ?? '';
+    };
+
+    const requiredFields: Field[] = Array.from(
+      form.querySelectorAll<Field>('[required]')
+    );
+
+    // After the first failed submit, re-validate on blur so the user
+    // gets feedback as they fix things — never before, to avoid
+    // shouting at them while they type the first character.
+    requiredFields.forEach((field) => {
+      field.addEventListener('blur', () => {
+        if (!liveValidate) return;
+        const msg = validateField(field);
+        if (msg) showFieldError(field, msg);
+        else clearFieldError(field);
+      });
+      field.addEventListener('input', () => {
+        if (!liveValidate) return;
+        // While typing, only clear an existing error — don't create
+        // a new one on every keystroke.
+        if (field.classList.contains('is-invalid') && field.validity.valid) {
+          clearFieldError(field);
+        }
+      });
+    });
+
+    const isEnglish = document.documentElement.lang === 'en';
+    const networkErrorMsg = isEnglish
+      ? "Couldn't send the message. Try again or write to us on WhatsApp."
+      : 'No pudimos enviar el mensaje. Intentá de nuevo o escribinos por WhatsApp.';
+    const notConfiguredMsg = isEnglish
+      ? 'Form not yet connected. For now, write us on WhatsApp.'
+      : 'El formulario aún no está conectado. Por ahora escribinos por WhatsApp.';
+
+    const endpoint = form.dataset.endpoint ?? '';
+    const isConfigured =
+      endpoint &&
+      !endpoint.includes('REPLACE_WITH_YOUR_FORM_ID');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let firstInvalid: Field | null = null;
+      let hasError = false;
+
+      requiredFields.forEach((field) => {
+        const msg = validateField(field);
+        if (msg) {
+          showFieldError(field, msg);
+          hasError = true;
+          if (!firstInvalid) firstInvalid = field;
+        } else {
+          clearFieldError(field);
+        }
+      });
+
+      if (hasError) {
+        liveValidate = true;
+        if (status) {
+          status.textContent = summaryMsg;
+          status.dataset.state = 'error';
+        }
+        firstInvalid?.focus();
+        return;
+      }
+
+      // Endpoint not yet configured (placeholder URL). Don't fake success.
+      if (!isConfigured) {
+        if (status) {
+          status.textContent = notConfiguredMsg;
+          status.dataset.state = 'error';
+        }
+        return;
+      }
+
+      // Disable submit button + show "sending" state.
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const originalLabel = submitBtn?.textContent ?? '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.busy = 'true';
+        submitBtn.textContent = isEnglish ? 'Sending…' : 'Enviando…';
+      }
+      if (status) {
+        status.textContent = '';
+        delete status.dataset.state;
+      }
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (res.ok) {
+          if (status) {
+            status.textContent = successMsg;
+            status.dataset.state = 'success';
+          }
+          form.reset();
+          liveValidate = false;
+          requiredFields.forEach(clearFieldError);
+        } else {
+          throw new Error('Submission failed: ' + res.status);
+        }
+      } catch (err) {
+        if (status) {
+          status.textContent = networkErrorMsg;
+          status.dataset.state = 'error';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          delete submitBtn.dataset.busy;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+    });
+  }
+</script>

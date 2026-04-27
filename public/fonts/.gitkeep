@@ -1,0 +1,2 @@
+# Self-hosted font files can go here if we later move away
+# from Google Fonts CDN. Update BaseLayout.astro accordingly.

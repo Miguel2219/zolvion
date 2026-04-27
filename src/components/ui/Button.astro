@@ -1,0 +1,47 @@
+---
+/**
+ * Button — base interactive element.
+ * Variants: primary (orange), ghost (glass).
+ * Renders <a> if href provided, otherwise <button>.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  ariaLabel?: string;
+  target?: string;
+  rel?: string;
+  dataAttr?: Record<string, string>;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  class: className = '',
+  ariaLabel,
+  target,
+  rel,
+} = Astro.props;
+
+const classes = ['btn', variant === 'primary' ? 'btn-primary' : 'btn-ghost', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a
+    href={href}
+    class={classes}
+    aria-label={ariaLabel}
+    target={target}
+    rel={target === '_blank' ? (rel ?? 'noopener noreferrer') : rel}
+  >
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

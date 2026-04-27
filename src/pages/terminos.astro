@@ -1,0 +1,35 @@
+---
+/**
+ * Términos y Condiciones — Servicio Chatbot (ES).
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { t, getLang, localizedPath } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const L = tt.legal;
+const T = L.terms;
+
+const doc = {
+  eyebrow: T.eyebrow,
+  title: T.title,
+  subtitle: T.subtitle,
+  metaDescription: T.metaDescription,
+  metadata: T.metadata,
+  scopeNotice: T.scopeNotice,
+  tocLabel: L.common.tocLabel,
+  sections: T.sections,
+  acceptance: T.acceptance,
+  footer: {
+    validFromLabel: L.common.validFromLabel,
+    validFrom: L.common.validFromValue,
+    contactLabel: L.common.contactLabel,
+    contactEmail: L.common.contactEmail,
+    seeAlsoLabel: T.seeAlsoPrivacy,
+    seeAlsoHref: localizedPath(lang, '/privacidad'),
+    backHome: L.common.backToHome,
+  },
+};
+---
+
+<LegalLayout doc={doc} />

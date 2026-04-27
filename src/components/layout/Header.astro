@@ -1,0 +1,502 @@
+---
+/**
+ * Header — sticky top navigation with glassmorphism.
+ * Mobile: hamburger → fullscreen overlay.
+ *
+ * Notes on the fixes:
+ *  - The mobile toggle uses INLINE <svg> elements (not the <Icon />
+ *    component) so the scoped CSS in this file can actually match
+ *    them. Astro scopes styles with a per-component [data-astro-cid]
+ *    attribute; SVGs rendered inside the Icon component get Icon's
+ *    scope, not ours, which is why the two icons overlapped before.
+ *  - The mobile overlay is a SIBLING of <header>, with position:fixed
+ *    inset:0 and a solid background — so it is not constrained by the
+ *    header's stacking context / backdrop-filter, and it fully covers
+ *    the page content regardless of scroll position.
+ */
+import { t, getLang, localizedPath } from '../../i18n/ui';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+
+const home = localizedPath(lang, '/');
+
+const navItems = [
+  { href: `${home}#servicios`, label: tt.nav.services },
+  { href: `${home}#como-trabajamos`, label: tt.nav.how },
+  { href: `${home}#productos`, label: tt.nav.products },
+  // { href: `${home}#resenas`, label: tt.nav.reviews }, // TODO: re-enable cuando tengamos reseñas reales
+  { href: `${home}#nosotros`, label: tt.nav.about },
+  { href: `${home}#faq`, label: tt.nav.faq },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container-page header-inner">
+    <a href={home} class="brand-link" aria-label={tt.brand.name}>
+      <img
+        src="/images/logo/zolvion-logo.svg"
+        alt={tt.brand.name}
+        width="130"
+        height="28"
+        class="brand-logo"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="nav-link"
+          data-nav-link
+          data-section={item.href.split('#')[1]}
+        >{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <LanguageSwitcher />
+      <div class="header-cta">
+        <Button href={`${home}#contacto`} variant="primary">
+          {tt.nav.cta}
+          <Icon name="arrow-right" size={16} />
+        </Button>
+      </div>
+      <button
+        type="button"
+        class="mobile-toggle"
+        aria-label={tt.nav.openMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-mobile-toggle
+      >
+        <!--
+          Inline SVGs (not <Icon /> component) so this file's scoped
+          styles can show/hide them based on aria-expanded.
+        -->
+        <svg
+          class="icon-open"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+        <svg
+          class="icon-close"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="18" x2="6" y1="6" y2="18" />
+          <line x1="6" x2="18" y1="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!--
+  Mobile overlay is a SIBLING of <header>, so its stacking is not
+  scoped inside the header's z-index/backdrop-filter bubble.
+  This guarantees it covers page content at any scroll position.
+-->
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  data-mobile-menu
+  aria-hidden="true"
+  hidden
+>
+  <div class="mobile-menu-inner">
+    <nav class="mobile-nav" aria-label="Mobile">
+      {navItems.map((item, i) => (
+        <a
+          href={item.href}
+          class="mobile-link"
+          data-mobile-link
+          style={`--i: ${i}`}
+        >{item.label}</a>
+      ))}
+    </nav>
+    <div class="mobile-cta">
+      <Button href={`${home}#contacto`} variant="primary" class="mobile-cta-btn">
+        {tt.nav.cta}
+        <Icon name="arrow-right" size={16} />
+      </Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transition:
+      background var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header[data-scrolled='true'] {
+    background: rgba(10, 10, 26, 0.7);
+    border-color: var(--color-border);
+    backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--nav-height);
+  }
+
+  .brand-link { display: inline-flex; align-items: center; }
+  .brand-logo { height: 28px; width: auto; display: block; }
+
+  .desktop-nav {
+    display: none;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .desktop-nav { display: inline-flex; }
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.92rem;
+    color: var(--color-muted-foreground);
+    border-radius: 8px;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+  }
+  .nav-link:hover {
+    color: var(--color-foreground);
+    background: var(--glass-bg);
+  }
+  /* Active section indicator — set by the IntersectionObserver
+     in the script below. Subtle: foreground text color + a small
+     accent dot below. Avoids competing with hover state. */
+  .nav-link[aria-current='location'] {
+    color: var(--color-foreground);
+    position: relative;
+  }
+  .nav-link[aria-current='location']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  /* CTA only visible on desktop; hidden on mobile */
+  .header-cta { display: none; }
+  @media (min-width: 768px) {
+    .header-cta { display: inline-flex; }
+  }
+
+  /* =========================================================
+     MOBILE TOGGLE (single button, two inline SVGs)
+     ========================================================= */
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-foreground);
+    position: relative;
+    /* Isolate to prevent surrounding layers from leaking */
+    isolation: isolate;
+  }
+  @media (min-width: 960px) {
+    /* Hide the hamburger once desktop nav takes over */
+    .mobile-toggle { display: none; }
+  }
+
+  /* Stack both icons in the same center; toggle opacity based on aria-expanded.
+     Using opacity + visibility (instead of display) makes the swap animatable
+     and keeps layout stable. */
+  .mobile-toggle .icon-open,
+  .mobile-toggle .icon-close {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 22px;
+    height: 22px;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+  .mobile-toggle .icon-open   { opacity: 1; transform: rotate(0deg); }
+  .mobile-toggle .icon-close  { opacity: 0; transform: rotate(-90deg); }
+
+  .mobile-toggle[aria-expanded='true'] .icon-open  { opacity: 0; transform: rotate(90deg); }
+  .mobile-toggle[aria-expanded='true'] .icon-close { opacity: 1; transform: rotate(0deg); }
+
+  /* =========================================================
+     MOBILE OVERLAY MENU
+     Sibling of header → sits in its own stacking context, fully
+     covers the viewport, solid background, no bleed-through.
+     ========================================================= */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 55;               /* above header (50), below WhatsApp (60) */
+    background: var(--color-background); /* SOLID fill — no transparency bleed */
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--ease-out);
+  }
+
+  /* Ambient orange glow consistent with the rest of the site */
+  .mobile-menu::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255, 107, 0, 0.25), transparent 65%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .mobile-menu[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Hide above desktop breakpoint — menu is strictly mobile */
+  @media (min-width: 960px) {
+    .mobile-menu { display: none !important; }
+  }
+
+  .mobile-menu-inner {
+    position: relative;
+    z-index: 1;
+    /* Leave space for the fixed header */
+    padding: calc(var(--nav-height) + 2rem) 1.5rem 2rem;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+    /* Allow the menu itself to scroll if the viewport is tiny */
+    overflow-y: auto;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mobile-link {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    padding: 1rem 0;
+    color: var(--color-foreground);
+    border-bottom: 1px solid var(--color-border);
+    transform: translateY(8px);
+    opacity: 0;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      opacity 320ms var(--ease-out),
+      transform 320ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+  .mobile-menu[data-open='true'] .mobile-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mobile-link:hover { color: var(--color-accent); }
+
+  .mobile-cta { margin-top: 0.5rem; }
+  .mobile-cta :global(.mobile-cta-btn) {
+    width: 100%;
+    min-height: 54px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-link {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .mobile-toggle .icon-open,
+    .mobile-toggle .icon-close { transition: none; }
+  }
+</style>
+
+<script>
+  // --- Scroll-based header background -----------------------
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const updateScrolled = () => {
+    if (!header) return;
+    header.dataset.scrolled = String(window.scrollY > 24);
+  };
+  updateScrolled();
+  window.addEventListener('scroll', updateScrolled, { passive: true });
+
+  // --- Mobile menu toggle -----------------------------------
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
+
+  const closeMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.dataset.open = 'false';
+    menu.setAttribute('aria-hidden', 'true');
+    // Hide from AT after transition; use a short timeout matching CSS.
+    window.setTimeout(() => {
+      if (menu.dataset.open !== 'true') menu.setAttribute('hidden', '');
+    }, 260);
+    document.body.style.overflow = '';
+  };
+
+  const openMenu = () => {
+    if (!toggle || !menu) return;
+    menu.removeAttribute('hidden');
+    // Force a reflow so the opacity transition kicks in reliably
+    // after toggling `hidden`.
+    void menu.offsetHeight;
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.dataset.open = 'true';
+    menu.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    open ? closeMenu() : openMenu();
+  });
+
+  links.forEach((link) => link.addEventListener('click', closeMenu));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  // Close menu if viewport grows beyond the mobile breakpoint.
+  const mql = window.matchMedia('(min-width: 960px)');
+  mql.addEventListener('change', (e) => {
+    if (e.matches) closeMenu();
+  });
+
+  // --- Active section tracking → aria-current="location" -----
+  // Mirrors which page section is currently in view onto the
+  // matching nav link. Use IntersectionObserver with a top-third
+  // root margin so a section becomes "active" when its top edge
+  // crosses about 1/3 down from the viewport — feels right for
+  // anchor-style navigation.
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+  );
+  const sectionIds = navLinks
+    .map((l) => l.dataset.section)
+    .filter((id): id is string => Boolean(id));
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string | null) => {
+      navLinks.forEach((l) => {
+        if (l.dataset.section === id) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
+      });
+    };
+
+    let activeId: string | null = null;
+    // Track all sections; pick the one with the largest visible
+    // ratio whose top edge is above the observer's top threshold.
+    const visibleRatios = new Map<string, number>();
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleRatios.set(id, entry.intersectionRatio);
+          } else {
+            visibleRatios.delete(id);
+          }
+        }
+        // Pick the section with the largest visible ratio.
+        let topId: string | null = null;
+        let topRatio = 0;
+        for (const [id, ratio] of visibleRatios) {
+          if (ratio > topRatio) {
+            topRatio = ratio;
+            topId = id;
+          }
+        }
+        if (topId !== activeId) {
+          activeId = topId;
+          setActive(activeId);
+        }
+      },
+      {
+        // Top edge of "active zone" sits 30% down from top of viewport;
+        // bottom edge sits 50% up from bottom. Sections inside that
+        // band count as active.
+        rootMargin: '-30% 0% -50% 0%',
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    );
+
+    sections.forEach((s) => sectionObserver.observe(s));
+  }
+</script>

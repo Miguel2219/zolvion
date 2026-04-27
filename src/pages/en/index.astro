@@ -1,0 +1,26 @@
+---
+/**
+ * Home — English (/en/). Mirrors the ES page; content is pulled
+ * from the EN dictionary via the lang-aware t() helper.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Services from '../../components/sections/Services.astro';
+import HowWeWork from '../../components/sections/HowWeWork.astro';
+import Products from '../../components/sections/Products.astro';
+// import Reviews from '../../components/sections/Reviews.astro'; // TODO: re-enable when we have real reviews
+import About from '../../components/sections/About.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Contact from '../../components/sections/Contact.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <Services />
+  <HowWeWork />
+  <Products />
+  {/* <Reviews /> — TODO: re-enable when we have real reviews */}
+  <About />
+  <Faq />
+  <Contact />
+</BaseLayout>

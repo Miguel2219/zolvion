@@ -1,0 +1,87 @@
+---
+/**
+ * About — brand story as editorial prose, NOT a 2x2 card grid.
+ *
+ * Each of the 4 blocks renders as a row with: a numbered label
+ * + title on the left column, the body prose on the right. No
+ * cards, no icon pills, no glass — the type does the work.
+ *
+ * Reads like a long-form intro that a real human wrote, which is
+ * the brief's intention. The previous 2x2 grid of icon-titled
+ * glass tiles read as "another section of features".
+ */
+import { t, getLang } from '../../i18n/ui';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+---
+
+<section class="section about-section" id="nosotros">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow={tt.about.eyebrow}
+      title={tt.about.title}
+      align="left"
+    />
+
+    <div class="about-stack">
+      {tt.about.blocks.map((block, i) => (
+        <article class="about-row" data-reveal style={`--i: ${i}`}>
+          <h3 class="about-row-title">{block.title}</h3>
+          <p class="about-row-body">{block.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-stack {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    display: grid;
+    gap: 0;
+    max-width: 1040px;
+  }
+
+  /* Each block: numbered head column + body column. Stacks on
+     mobile, splits on tablet+. */
+  .about-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .about-row + .about-row {
+    border-top: 1px solid var(--color-border);
+  }
+  @media (min-width: 760px) {
+    .about-row {
+      grid-template-columns: minmax(220px, 1fr) 2fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: baseline;
+    }
+  }
+
+  .about-row-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: var(--color-foreground);
+    /* Constrain so the title doesn't push too wide on desktop. */
+    max-width: 14ch;
+  }
+
+  /* Body column — generous line-height for prose, capped width
+     at the 65–75ch readability sweet spot from DESIGN.md. */
+  .about-row-body {
+    margin: 0;
+    font-size: clamp(1rem, 1.4vw, 1.075rem);
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+    max-width: 64ch;
+  }
+</style>

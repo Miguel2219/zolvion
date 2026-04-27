@@ -1,0 +1,76 @@
+---
+/**
+ * GlassCard — surface container.
+ *
+ * Two variants:
+ *   · `glass` (default) — full glassmorphism: backdrop blur, top hairline
+ *     highlight, layered shadow. Reserved for the surfaces where the
+ *     material actually pays off (Plans, FAQ items, Contact form,
+ *     Products' chat-mock showcase).
+ *   · `quiet`           — defined edge, tinted background, no blur, no
+ *     hairline, no big shadow. Use everywhere else (Services, How,
+ *     About, Products feature tiles) so glass stops reading as
+ *     wallpaper.
+ *
+ * `dashed` is glass-only (the placeholder Service card) and is ignored
+ * for the quiet variant.
+ */
+interface Props {
+  as?: 'div' | 'article' | 'section' | 'li';
+  interactive?: boolean;
+  class?: string;
+  padding?: 'sm' | 'md' | 'lg';
+  dashed?: boolean;
+  variant?: 'glass' | 'quiet';
+}
+
+const {
+  as = 'div',
+  interactive = false,
+  class: className = '',
+  padding = 'md',
+  dashed = false,
+  variant = 'glass',
+} = Astro.props;
+
+const paddingClass = {
+  sm: 'p-5',
+  md: 'p-6 md:p-7',
+  lg: 'p-8 md:p-10',
+}[padding];
+
+const surfaceClasses =
+  variant === 'quiet'
+    ? ['surface-quiet', interactive ? 'surface-quiet-interactive' : '']
+    : [
+        'glass',
+        interactive ? 'glass-interactive' : '',
+        dashed ? 'glass-dashed' : '',
+      ];
+
+const classes = [
+  ...surfaceClasses,
+  paddingClass,
+  'h-full',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const Tag = as;
+---
+
+<Tag class={classes}>
+  <slot />
+</Tag>
+
+<style>
+  .glass-dashed {
+    background: transparent;
+    border-color: var(--color-border-strong);
+  }
+  .glass-dashed:hover {
+    background: var(--glass-bg);
+    border-style: solid;
+  }
+</style>

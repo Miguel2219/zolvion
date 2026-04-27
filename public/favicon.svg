@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="fv-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFB266"/>
+      <stop offset="60%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#E65C00"/>
+    </radialGradient>
+    <linearGradient id="fv-orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A33"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0A0A1A"/>
+  <circle cx="32" cy="32" r="13" fill="url(#fv-sun)"/>
+  <path d="M32 10 A22 22 0 0 1 54 32" stroke="url(#fv-orbit)" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="54" cy="32" r="3" fill="#FF8A33"/>
+</svg>

@@ -1,0 +1,1049 @@
+{
+  "meta": {
+    "title": "Zolvion — AI for the real business.",
+    "description": "At Zolvion we design artificial intelligence solutions for businesses of any size. Automate. Build. Grow.",
+    "keywords": "artificial intelligence, AI Colombia, business automation, AI chatbot, software development, AI for business"
+  },
+  "brand": {
+    "name": "Zolvion",
+    "tagline": "AI for the real business.",
+    "subservicesTagline": "Automate. Build. Grow."
+  },
+  "nav": {
+    "services": "Services",
+    "how": "How we work",
+    "products": "Products",
+    "reviews": "Reviews",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "cta": "Talk to us",
+    "langLabel": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "AI for the real business.",
+    "titleLine1": "Your business has potential",
+    "titleLine2": "AI unlocks it",
+    "subtitle": "At Zolvion we design artificial intelligence solutions for businesses of any size. If you need to automate, grow, or simply don't know where to start — we're here for that.",
+    "ctaPrimary": "See our solutions",
+    "ctaSecondary": "Talk to us",
+    "stats": [
+      {
+        "value": "24/7",
+        "label": "Automated support"
+      },
+      {
+        "value": "100%",
+        "label": "Tailored to your business"
+      },
+      {
+        "value": "AI",
+        "label": "Within reach of every company"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Automate. Build. Grow.",
+    "subtitle": "Solutions designed for companies that want to stop depending on manual processes and start operating with the AI advantage.",
+    "items": [
+      {
+        "id": "chatbot",
+        "name": "AI Chatbot",
+        "description": "Automate customer service, capture leads and respond 24/7.",
+        "features": [
+          "Web + WhatsApp",
+          "24/7 support",
+          "Lead capture",
+          "Trained for your business"
+        ],
+        "status": "Available today",
+        "cta": "See plans"
+      },
+      {
+        "id": "software",
+        "name": "Software Development",
+        "description": "We build the system your business needs. Every project is unique — we'll tailor a proposal for you.",
+        "features": [
+          "Custom systems",
+          "AI integrations",
+          "Scalable architecture",
+          "A foundation to grow without limits"
+        ],
+        "status": "Available on request",
+        "cta": "Request a quote",
+        "whatsappMessage": "Hi Zolvion, I'd like a quote for a *Software Development* project."
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How we work",
+    "title": "From diagnosis to implementation.",
+    "subtitle": "A clear, step-by-step process — no empty promises, no unnecessary jargon.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Diagnosis",
+        "description": "We listen to your operation, understand your processes and spot real opportunities to automate and grow."
+      },
+      {
+        "number": "02",
+        "title": "Tailored design",
+        "description": "We design the specific solution for your business — not a generic template. Just what's needed."
+      },
+      {
+        "number": "03",
+        "title": "Implementation",
+        "description": "We build, integrate and launch. With real support, not a manual for you to figure it out alone."
+      },
+      {
+        "number": "04",
+        "title": "Evolution",
+        "description": "AI isn't installed and forgotten. We grow it alongside your business, with continuous tuning and improvements."
+      }
+    ]
+  },
+  "products": {
+    "eyebrow": "Products",
+    "title": "AI Chatbot",
+    "subtitle": "Our first product — available today. Designed for companies that want to serve better, capture more leads and operate without rest.",
+    "features": [
+      {
+        "title": "24/7 support",
+        "description": "Your business always responds — even while you sleep."
+      },
+      {
+        "title": "Web + WhatsApp",
+        "description": "Two channels, one conversation. Where your customer already is."
+      },
+      {
+        "title": "Lead capture",
+        "description": "Every conversation becomes a real contact for your sales team."
+      },
+      {
+        "title": "Trained for your business",
+        "description": "It learns from your products, services and tone — not a generic bot."
+      }
+    ],
+    "cta": "I want to implement it",
+    "note": "The embeddable widget integrates with your site at a later stage.",
+    "plans": {
+      "title": "Choose your plan",
+      "subtitle": "Founders Program · Only 5 spots left",
+      "popularBadge": "RECOMMENDED",
+      "discountBadge": "-50%",
+      "founderPriceNote": "first 6 months",
+      "founderExplainerLabel": "What does being a Founder mean?",
+      "founderExplainerBody": "The first 5 businesses to try Zolvion are Founders. They get launch pricing for 6 months and direct support from me. In exchange, they share honest reviews, use cases, and feedback that helps the product grow. We also include full implementation: setup, bot training, and installation, at no extra cost (valued at $300,000 COP).",
+      "ctaPlan": "I want to be a founder",
+      "guarantee": "30-day guarantee · Price locked · Cancel anytime",
+      "termsLinkLabel": "Terms and Conditions",
+      "privacyLinkLabel": "Privacy Policy",
+      "sharedTitle": "Every plan includes",
+      "sharedItems": [
+        "24/7 automated support",
+        "Trained with your business info",
+        "Dashboard with reports and metrics",
+        "Technical support included"
+      ],
+      "regularPriceNote": "* Regular price does not include implementation. One-time setup fee: $300,000 COP.",
+      "items": [
+        {
+          "id": "widget",
+          "name": "Web Widget",
+          "subtitle": "For sites with web traffic",
+          "regularPrice": "$299,000 / month",
+          "founderPrice": "$149,000 / month",
+          "features": [
+            "Channel: your website",
+            "Up to 2,000 conversations per month",
+            "Captures leads and notifies you so you can reach out",
+            "WhatsApp support with quick response"
+          ],
+          "whatsappMessage": "Hi Zolvion, I want the *Web Widget* Founders plan.",
+          "discountBadge": "-50%"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "subtitle": "Where your customers are",
+          "regularPrice": "$399,000 / month",
+          "founderPrice": "$199,000 / month",
+          "features": [
+            "Channel: your business WhatsApp",
+            "Up to 2,000 conversations per month",
+            "Your advisor takes over the chat when needed",
+            "Saves data from every conversation"
+          ],
+          "whatsappMessage": "Hi Zolvion, I want the *WhatsApp* Founders plan.",
+          "discountBadge": "-50%"
+        },
+        {
+          "id": "total",
+          "name": "Total",
+          "subtitle": "Widget + WhatsApp together",
+          "regularPrice": "$549,000 / month",
+          "founderPrice": "$249,000 / month",
+          "features": [
+            "Channels: web + WhatsApp",
+            "Up to 4,000 conversations per month (2,000 per channel)",
+            "Web lead capture + human handoff on WhatsApp",
+            "Personalized support from the founder"
+          ],
+          "whatsappMessage": "Hi Zolvion, I want the *Total* Founders plan.",
+          "discountBadge": "-55%"
+        }
+      ]
+    }
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Building the tech partner every business needs.",
+    "blocks": [
+      {
+        "title": "Who we are",
+        "body": "Zolvion was born from a simple conviction: companies that don't evolve fall behind. Not for lack of drive — but for lack of access to the right technology."
+      },
+      {
+        "title": "Why we exist",
+        "body": "We saw businesses with all the potential in the world, yet disconnected from the future. Manual processes that could be automated. Customers lost for lack of attention. Opportunities slipping away because the right tools weren't there. We created Zolvion to change that."
+      },
+      {
+        "title": "What we believe",
+        "body": "Artificial intelligence isn't exclusive to large corporations. It's a real competitive tool — and every company, regardless of size, deserves to capitalize on it. Those who innovate grow. Those who wait, fall behind."
+      },
+      {
+        "title": "Where we're going",
+        "body": "We're building something more than a software company. We're building the tech partner every business needs — with solutions that evolve alongside their clients, a team that grows, and the commitment to always bring the best of AI to those who need it most."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "What people ask us before signing up.",
+    "subtitle": "Direct answers to the most common questions. If you have another, reach us on WhatsApp.",
+    "items": [
+      {
+        "q": "How long does it take to get the chatbot running?",
+        "a": "Between 3 and 7 business days after you send us your business information. In the Founders Program, the support is direct with our team — we walk you through every step."
+      },
+      {
+        "q": "What happens if I exceed 2,000 conversations per month?",
+        "a": "Each additional conversation is billed at $100 COP. You'll get automatic notifications at 80%, 100%, and 150% of your quota so there are no surprises. If your business grows consistently beyond the quota, we can talk about a tailored plan."
+      },
+      {
+        "q": "Can I change plans later?",
+        "a": "Yes. You can switch from Widget to WhatsApp, or to the Total Plan, at any time. The change applies to the next billing period. If you're in the Founders Program, upgrading keeps your founder discount on the new plan until the 6-month period ends."
+      },
+      {
+        "q": "What happens after the 6 months of the Founders Program?",
+        "a": "At month 4, I'll reach out personally to review how your bot is performing and talk through your options. You can continue month to month at the regular price, or lock in an annual plan with a discount. If neither works for you, you can cancel without penalty before the new price takes effect. Always with 30 days notice."
+      },
+      {
+        "q": "Do I need to know how to code or have a technical team?",
+        "a": "No. We handle the configuration, installation, and training of the bot with your information. You just send us your documents, menus, FAQs — we do the rest. You then access a simple dashboard to view conversations and leads."
+      },
+      {
+        "q": "Is my data and my customers' data secure?",
+        "a": "Yes. We use HTTPS for all communications, encryption of sensitive data, and comply with Colombia's Law 1581 of 2012 on data protection. We never sell or share information with third parties for commercial purposes. You can review the details in our Privacy Policy."
+      },
+      {
+        "q": "Does the bot really understand my business or does it give generic answers?",
+        "a": "The bot is trained with the documents you provide: menus, catalogs, policies, FAQs. It responds only with that information. If someone asks something that isn't in your documents, it escalates the conversation to a human instead of making things up. You can also customize its tone and style from the dashboard."
+      },
+      {
+        "q": "Do I need a WhatsApp Business account to use the WhatsApp plan?",
+        "a": "Yes. You need a WhatsApp Business account linked to your business in Meta Business Manager. If you don't have one, during implementation we'll guide you step by step to create and connect it. The process takes approximately 20 minutes and we do it together. No technical knowledge required."
+      }
+    ],
+    "ctaText": "Have another question not listed here?",
+    "ctaLabel": "Reach us on WhatsApp",
+    "ctaHref": "https://wa.me/573138587389"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let's have a conversation.",
+    "subtitle": "Tell us what you need — we reply fast, no runaround. The first consultation is free.",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "company": "Company",
+      "companyPlaceholder": "Your company name",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "message": "Message",
+      "messagePlaceholder": "Tell us briefly what you need",
+      "submit": "Send message",
+      "required": "Required field",
+      "errors": {
+        "name": "We need your name to reply",
+        "emailMissing": "Tell us where to reply",
+        "emailFormat": "Check the email format (e.g. you@company.com)",
+        "message": "Briefly tell us what you need",
+        "summary": "Check the highlighted fields"
+      }
+    },
+    "alt": {
+      "title": "Prefer something more direct?",
+      "whatsapp": "Chat with us on WhatsApp",
+      "email": "hello@zolvion.com",
+      "emailCopied": "Email copied!"
+    }
+  },
+  "footer": {
+    "tagline": "AI for the real business.",
+    "description": "Artificial intelligence solutions for businesses of any size — designed from Colombia, built for the real business.",
+    "sections": {
+      "nav": "Navigation",
+      "legal": "Legal",
+      "contact": "Contact"
+    },
+    "legal": {
+      "privacy": "Privacy policy",
+      "privacyHref": "/privacy",
+      "terms": "Terms & conditions",
+      "termsHref": "/terms"
+    },
+    "rights": "All rights reserved."
+  },
+  "whatsapp": {
+    "label": "Chat with us on WhatsApp",
+    "tooltip": "Chat with us"
+  },
+  "legal": {
+    "common": {
+      "backToHome": "Back to home",
+      "eyebrow": "Legal",
+      "tocLabel": "Table of contents",
+      "validFromLabel": "In force since:",
+      "contactLabel": "Legal contact:",
+      "contactEmail": "hola@zolvion.com",
+      "validFromValue": "April 2026"
+    },
+    "courtesyNotice": {
+      "terms": "This is a courtesy English translation of the original Spanish version. In case of any discrepancy between versions, the Spanish version shall legally prevail. You can view the original Spanish version at",
+      "privacy": "This is a courtesy English translation of the original Spanish version. In case of any discrepancy between versions, the Spanish version shall legally prevail. You can view the original Spanish version at",
+      "originalLabel": "the Spanish version"
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms and Conditions",
+      "subtitle": "AI Chatbot Service",
+      "metaDescription": "Terms and Conditions of the Zolvion AI Chatbot Service — version 3.0.",
+      "metadata": [
+        "Version 3.0 — April 2026",
+        "Bucaramanga — Colombia"
+      ],
+      "sections": [
+        {
+          "id": "definitions",
+          "number": "01",
+          "title": "Definitions",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For the purposes of this document, the following terms shall have the meaning assigned to them below:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Zolvion: The company that owns the Zolvion platform, domiciled in Colombia, provider of the AI chatbot service.",
+                "Client: The natural or legal person who contracts the Zolvion service for use in their business.",
+                "Service: The technological solution provided by Zolvion that allows the Client to integrate an AI virtual assistant on their website and/or WhatsApp Business.",
+                "Chatbot: The configurable virtual assistant that automatically answers questions from the Client's end users.",
+                "End Users: The people who interact with the Client's chatbot.",
+                "Founders Program: Contracting scheme described in the Founders Program document that governs the exclusive conditions for the first five (5) clients."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "object",
+          "number": "02",
+          "title": "Purpose of the service",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Zolvion offers the Client an AI chatbot platform that includes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Admin panel to create and configure bots, upload knowledge documents and manage conversations.",
+                "Embeddable widget for websites that allows the Client to integrate the chatbot on their page.",
+                "Integration with WhatsApp Business via Meta's official API (available depending on the contracted plan). The Client must have an active WhatsApp Business account in Meta Business Manager. Zolvion guides the Client through the connection process during implementation.",
+                "Automatic lead capture and notifications to human advisors when the conversation requires it.",
+                "Technical support in accordance with the contracted plan."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plans",
+          "number": "03",
+          "title": "Plans and prices",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "3.1. Available plans"
+            },
+            {
+              "type": "p",
+              "text": "Zolvion offers three main monthly subscription plans:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Web Widget Plan: Chatbot available only on the Client's website. Includes 2,000 monthly conversations.",
+                "WhatsApp Plan: Chatbot available on WhatsApp Business. Includes 2,000 monthly conversations.",
+                "Total Plan: Includes both channels (website and WhatsApp). Includes 2,000 monthly conversations."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "3.2. Regular prices"
+            },
+            {
+              "type": "p",
+              "text": "The current regular prices are published on Zolvion's official website (https://zolvion.com). Zolvion may update these prices at any time, notifying active Clients with at least thirty (30) calendar days in advance."
+            },
+            {
+              "type": "h3",
+              "text": "3.3. Additional conversations"
+            },
+            {
+              "type": "p",
+              "text": "If the Client exceeds the number of monthly conversations included in their plan, additional conversations will be billed at $100 COP per conversation, which will be charged in the following month's invoice. The Client will receive automatic notifications upon reaching 80%, 100% and 150% of their monthly quota."
+            },
+            {
+              "type": "h3",
+              "text": "3.4. Founders Program"
+            },
+            {
+              "type": "p",
+              "text": "Zolvion offers a Founders Program aimed at the first five (5) clients. This program grants an exclusive launch price during an initial period. The complete conditions are detailed in the Founders Program document, which forms an integral part of these Terms and Conditions for Clients enrolled in said program."
+            },
+            {
+              "type": "h3",
+              "text": "3.4.1. Launch Price of the Founders Program"
+            },
+            {
+              "type": "p",
+              "text": "The Launch Price applicable to Founding Clients is guaranteed and unmodified during the first six (6) calendar months counted from the contracting date. During this period, the price will not be adjusted for any reason."
+            },
+            {
+              "type": "h3",
+              "text": "3.4.2. End of the Founder period"
+            },
+            {
+              "type": "p",
+              "text": "Upon completion of the six (6) months of the Founder period, the service is automatically renewed at the current regular price of the plan contracted at that time. Zolvion will notify the Founding Client with thirty (30) calendar days in advance at the registered email address."
+            },
+            {
+              "type": "p",
+              "text": "If the Founding Client does not wish to continue at the regular price, they may cancel the service without penalty by notifying in writing to hola@zolvion.com before the end date of the Founder period. If no cancellation is notified, it will be understood that the Client accepts to continue the service at the current regular price."
+            },
+            {
+              "type": "h3",
+              "text": "3.4.3. No permanent discount"
+            },
+            {
+              "type": "p",
+              "text": "Once the six (6) month period ends, the Founding Client moves to regular conditions with no additional discounts. The Founders Program is a temporary courtesy as recognition to the pioneering client, not a permanent discount."
+            },
+            {
+              "type": "h3",
+              "text": "3.5. Implementation"
+            },
+            {
+              "type": "p",
+              "text": "Plans contracted under the Founders Program include full implementation of the Service at no additional cost, as described in clause 3.4. Implementation covers initial configuration, training of the Chatbot with the Client's information, and installation of the Service on the contracted channels."
+            },
+            {
+              "type": "p",
+              "text": "Clients who contract any of the plans at the regular current price will pay a one-time setup fee of three hundred thousand Colombian pesos ($300,000 COP), invoiced at the time of contracting and prior to the start of the monthly subscription. This fee covers the same tasks described in the previous paragraph."
+            }
+          ]
+        },
+        {
+          "id": "billing",
+          "number": "04",
+          "title": "Billing and payments",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "4.1. Payment method"
+            },
+            {
+              "type": "p",
+              "text": "The Client will pay the Service in advance on a monthly basis. Billing is performed during the first five (5) calendar days of each month via bank transfer, PSE, or any other electronic means enabled by Zolvion."
+            },
+            {
+              "type": "h3",
+              "text": "4.2. Default in payment"
+            },
+            {
+              "type": "p",
+              "text": "If the Client does not make payment within five (5) calendar days following the billing date, Zolvion may:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Temporarily suspend the Service until payment is regularized.",
+                "Charge default interest equivalent to the maximum legal rate in force in Colombia.",
+                "Cancel the agreement if the default exceeds thirty (30) calendar days."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "4.3. Taxes"
+            },
+            {
+              "type": "p",
+              "text": "Published prices do not include VAT or other applicable taxes, which will be added to the invoice in accordance with current Colombian legislation."
+            }
+          ]
+        },
+        {
+          "id": "warranty",
+          "number": "05",
+          "title": "Warranty and cancellations",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "5.1. 30-day satisfaction guarantee"
+            },
+            {
+              "type": "p",
+              "text": "Zolvion offers every new Client a thirty (30) calendar day guarantee counted from the Service activation date. If during this period the Client considers that the Service does not meet what was offered, they may request a full refund of the amount paid, notifying in writing to hola@zolvion.com."
+            },
+            {
+              "type": "h3",
+              "text": "5.2. Service cancellation"
+            },
+            {
+              "type": "p",
+              "text": "The Client may cancel the Service at any time by notifying in writing at least fifteen (15) calendar days in advance of the monthly renewal date. The cancellation will apply to the next billing period and no refund will be made for the current month, except as provided in the 30-day guarantee."
+            },
+            {
+              "type": "h3",
+              "text": "5.3. Cancellation during the Founders Program"
+            },
+            {
+              "type": "p",
+              "text": "Clients enrolled in the Founders Program may cancel the Service at any time during the Founder period without any penalty. They will only pay for the months actually used."
+            },
+            {
+              "type": "h3",
+              "text": "5.4. Cancellation for breach"
+            },
+            {
+              "type": "p",
+              "text": "Zolvion reserves the right to cancel the Service immediately and without prior notice in the event that the Client:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Uses the platform for illegal, fraudulent purposes or in violation of Colombian regulations.",
+                "Sends unsolicited mass messages (spam) or prohibited content.",
+                "Incurs default exceeding thirty (30) calendar days.",
+                "Attempts to access other accounts or third-party data without authorization."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "responsibilities",
+          "number": "06",
+          "title": "Responsibilities",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "6.1. Client responsibilities"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Provide truthful information upon registration and keep their contact details up to date.",
+                "Correctly configure the chatbot with accurate and legal information about their business.",
+                "Respect WhatsApp Business usage policies and comply with Meta rules if using the WhatsApp channel.",
+                "Safeguard their admin panel access credentials and not share them with unauthorized third parties.",
+                "Ensure compliance with law 1581 of 2012 and other applicable regulations on personal data processing of their End Users."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "6.2. Zolvion responsibilities"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Keep the Service available with a target availability of 99% monthly (excluding scheduled maintenance and force majeure causes).",
+                "Provide technical support in accordance with the contracted plan.",
+                "Notify the Client about important changes to the Service with at least thirty (30) days in advance.",
+                "Protect the Client's data in accordance with Zolvion's Privacy Policy."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "6.3. Limitation of liability"
+            },
+            {
+              "type": "p",
+              "text": "Zolvion will not be responsible for:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Incorrect chatbot responses resulting from inaccurate information uploaded by the Client.",
+                "Inaccurate, imprecise, incomplete, or inappropriate responses generated by the artificial intelligence models used by the platform. Generative AI may produce incorrect content ('hallucinations') as part of its technological nature, and it is the Client's responsibility to review, validate, and supervise the information the Chatbot shares with its End Users.",
+                "Legal, commercial, or reputational consequences arising from decisions made by End Users based on Chatbot responses.",
+                "Service interruptions caused by external providers (OpenAI, Meta, Internet infrastructure).",
+                "Loss of revenue, customers, or data arising from the use or inability to use the Service.",
+                "Commercial decisions made by the Client based on information generated by the chatbot."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "6.4. Use of generative artificial intelligence"
+            },
+            {
+              "type": "p",
+              "text": "The Service uses generative artificial intelligence models (such as OpenAI GPT) to generate automatic responses in conversations. The Client acknowledges and accepts the following inherent characteristics of this technology:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Generative AI may produce responses that contain errors, inaccuracies, or outdated information, even when the documents uploaded by the Client are correct.",
+                "The Chatbot's responses are generated probabilistically and may vary across similar interactions, even when the same base documents are used.",
+                "The Chatbot may occasionally generate content that does not accurately reflect the Client's information — a phenomenon known as 'hallucination' in AI systems.",
+                "Zolvion implements reasonable technical measures (such as retrieval-augmented generation and system rules) to minimize these risks but cannot eliminate them completely."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The Client is solely responsible for reviewing, validating, and supervising the quality of the responses the Chatbot delivers to its End Users, especially in sensitive contexts such as pricing, schedules, medical, legal, financial information, or any critical data for their operations. Zolvion does not guarantee the absolute accuracy of responses generated by the Chatbot."
+            },
+            {
+              "type": "p",
+              "text": "The Client is advised to configure the Chatbot to escalate conversations involving critical decisions to a human advisor, and to keep the information in their base documents up to date."
+            },
+            {
+              "type": "p",
+              "text": "Zolvion's total liability to the Client, for any reason, will not exceed the amount paid by the Client in the last three (3) months."
+            }
+          ]
+        },
+        {
+          "id": "ip",
+          "number": "07",
+          "title": "Intellectual property",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The Zolvion platform, its source code, design, brand, logo and documentation are the exclusive property of Zolvion. The Client only receives a non-exclusive, non-transferable license of use limited to the duration of the contract."
+            },
+            {
+              "type": "p",
+              "text": "The documents, texts, images and other content that the Client uploads to the platform are and will remain their property. The Client authorizes Zolvion to process them exclusively to provide the Service."
+            }
+          ]
+        },
+        {
+          "id": "confidentiality",
+          "number": "08",
+          "title": "Confidentiality and data processing",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Both parties undertake to maintain in strict confidence the commercial, technical and operational information exchanged during the term of the contract."
+            },
+            {
+              "type": "p",
+              "text": "The processing of personal data of the Client and their End Users is governed by Zolvion's Privacy Policy, which forms an integral part of these Terms and Conditions and is available at https://zolvion.com/privacidad."
+            },
+            {
+              "type": "p",
+              "text": "Zolvion complies with Colombian Law 1581 of 2012 (General Regime for the Protection of Personal Data) and applies reasonable technical and organizational measures to protect information."
+            }
+          ]
+        },
+        {
+          "id": "modifications",
+          "number": "09",
+          "title": "Modifications to these Terms",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Zolvion may update these Terms and Conditions at any time, notifying active Clients with at least thirty (30) calendar days in advance at the registered email address."
+            },
+            {
+              "type": "p",
+              "text": "If the Client does not agree with the modifications, they may cancel the Service without penalty within the notification period. Continued use of the Service after the effective date of the modifications constitutes acceptance thereof."
+            },
+            {
+              "type": "p",
+              "text": "The modifications do not affect the specific conditions of Clients enrolled in the Founders Program during their active Founder period."
+            }
+          ]
+        },
+        {
+          "id": "law",
+          "number": "10",
+          "title": "Applicable law and dispute resolution",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "These Terms and Conditions are governed by the laws of the Republic of Colombia."
+            },
+            {
+              "type": "p",
+              "text": "Any dispute arising in connection with these Terms will be attempted to be resolved amicably between the parties. If this is not possible, the parties agree to submit to the jurisdiction of the competent judges of the city of Bucaramanga, Colombia, with express waiver of any other forum that may correspond to them."
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "number": "11",
+          "title": "Contact",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For any question, clarification or request related to these Terms and Conditions, the Client may contact Zolvion through the following channels:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Email: hola@zolvion.com",
+                "WhatsApp: +57 313 858 7389",
+                "Website: https://zolvion.com"
+              ]
+            }
+          ]
+        }
+      ],
+      "seeAlsoPrivacy": "Looking for the Privacy Policy?"
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy and Data Processing Policy",
+      "subtitle": "Zolvion Chatbot Service",
+      "metaDescription": "Privacy and Data Processing Policy of the Zolvion Chatbot Service — complies with Colombian Law 1581 of 2012.",
+      "metadata": [
+        "Version 1.0",
+        "In force since: 22 April 2026",
+        "Complies with Colombian Law 1581 of 2012"
+      ],
+      "sections": [
+        {
+          "id": "responsable",
+          "number": "01",
+          "title": "Data controller",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This Policy describes how ZOLVION collects, uses, stores, shares and protects the personal information of Clients and end users who interact with the chatbot. This policy complies with Colombian Law 1581 of 2012 and Decree 1377 of 2013 (Habeas Data regime), as well as with applicable international standards."
+            },
+            {
+              "type": "p",
+              "text": "The data controller of personal data is:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "ZOLVION — Miguel Paba",
+                "Citizenship ID No. 1092731430",
+                "Domicile: Ocaña, Norte de Santander, Colombia",
+                "Email: hola@zolvion.com",
+                "Phone: +57 313 858 7389"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "principios",
+          "number": "02",
+          "title": "Guiding principles",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The processing of personal data by ZOLVION will be carried out under the following principles:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Legality: processing will comply with the law.",
+                "Purpose: it will be carried out for a legitimate purpose, informed to the data subject.",
+                "Freedom: processing requires prior, express and informed authorization from the data subject.",
+                "Truthfulness or quality: information will be truthful, complete, accurate and updated.",
+                "Transparency: the right of the data subject to obtain information about their data will be guaranteed.",
+                "Restricted access and circulation: only authorized persons may access the data.",
+                "Security: technical measures will be implemented to prevent losses or unauthorized access.",
+                "Confidentiality: persons involved in processing are obliged to maintain secrecy."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "datos",
+          "number": "03",
+          "title": "Personal data we process",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "3.1. Client data (company contracting the Chatbot Service)"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Data",
+                "Purpose",
+                "Legal basis"
+              ],
+              "rows": [
+                [
+                  "Full name",
+                  "Contractual identification",
+                  "Execution of the contract"
+                ],
+                [
+                  "Email",
+                  "Communication, notifications",
+                  "Execution of the contract"
+                ],
+                [
+                  "Phone / WhatsApp",
+                  "Support and contact",
+                  "Execution of the contract"
+                ],
+                [
+                  "Business name / NIT",
+                  "Billing",
+                  "Legal obligation (DIAN)"
+                ],
+                [
+                  "Billing details",
+                  "Payments and accounting",
+                  "Legal obligation"
+                ],
+                [
+                  "IP address, logs",
+                  "Security and audit",
+                  "Legitimate interest"
+                ]
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "3.2. End-user data (those who interact with the Client's chatbot)"
+            },
+            {
+              "type": "p",
+              "text": "The Client, as Data Controller of their own users' data, is the one who collects the personal data of end users at the time of interacting with the chatbot. ZOLVION acts as Data Processor, processing this data exclusively under the Client's instructions."
+            },
+            {
+              "type": "p",
+              "text": "End-user data that may be processed include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Phone number (on the WhatsApp channel).",
+                "First name and last name (when the user provides them).",
+                "Email (when the user provides it).",
+                "Content of conversations held with the chatbot.",
+                "Session metadata (date, time, duration)."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "finalidades",
+          "number": "04",
+          "title": "Purposes of processing",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "ZOLVION processes personal data for the following purposes:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Provide the contracted Chatbot Service and give technical support.",
+                "Process billing and payments.",
+                "Send notifications related to the Service.",
+                "Improve the platform (in an aggregated and anonymized manner).",
+                "Comply with legal, tax and regulatory obligations.",
+                "Prevent fraud, abuse and violations of these Terms."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "ZOLVION does NOT sell, rent or transfer personal data to third parties for commercial purposes."
+            }
+          ]
+        },
+        {
+          "id": "autorizacion",
+          "number": "05",
+          "title": "Data subject authorization",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "By subscribing to the Service, accepting these Terms, or by continuing to interact with the chatbot after having been informed, the data subject grants their express and informed authorization for the processing of their personal data in accordance with the purposes described."
+            },
+            {
+              "type": "p",
+              "text": "In the case of sensitive data (for example, health data, political orientation, biometrics), processing will only be carried out with explicit and specific authorization from the data subject, and only when strictly necessary for the provision of the Service."
+            }
+          ]
+        },
+        {
+          "id": "derechos",
+          "number": "06",
+          "title": "Data subject rights",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "In accordance with Law 1581 of 2012, personal data subjects have the following rights:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Know, update and rectify their personal data.",
+                "Request proof of the granted authorization.",
+                "Be informed, upon request, about the use given to their data.",
+                "File complaints with the Superintendencia de Industria y Comercio (SIC) for violations of the law.",
+                "Revoke authorization and/or request deletion of their data, when there is no legal or contractual duty to retain it.",
+                "Access free of charge their personal data that has been processed."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "To exercise these rights, the data subject may send a request to hola@zolvion.com, fully identifying themselves. ZOLVION will respond within a maximum period of fifteen (15) business days, as required by law."
+            }
+          ]
+        },
+        {
+          "id": "consultas",
+          "number": "07",
+          "title": "Procedure for inquiries and complaints",
+          "blocks": [
+            {
+              "type": "h3",
+              "text": "7.1. Inquiries"
+            },
+            {
+              "type": "p",
+              "text": "Data subjects or their successors may consult the personal data held in ZOLVION's databases through a written communication addressed to hola@zolvion.com. The inquiry will be answered within a maximum period of ten (10) business days."
+            },
+            {
+              "type": "h3",
+              "text": "7.2. Complaints"
+            },
+            {
+              "type": "p",
+              "text": "When the data subject or their successors consider that the information contained in a database should be subject to correction, update or deletion, or when they notice alleged non-compliance, they may file a complaint with ZOLVION at hola@zolvion.com."
+            },
+            {
+              "type": "p",
+              "text": "The complaint shall be filed through a request addressed to ZOLVION, with the identification of the data subject, the description of the facts giving rise to the complaint, the notification address, and accompanying the documents they wish to assert. The complaint will be addressed within a maximum period of fifteen (15) business days."
+            }
+          ]
+        },
+        {
+          "id": "seguridad",
+          "number": "08",
+          "title": "Security measures",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "ZOLVION implements reasonable technical, administrative and human measures to protect personal data against loss, unauthorized access, alteration or disclosure. These measures include:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Encryption of passwords and access tokens.",
+                "Use of HTTPS for all web communications.",
+                "Secure storage in databases with restricted access.",
+                "JWT authentication and session control.",
+                "Periodic backups.",
+                "Internal access audits."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Notwithstanding the above, no system is completely infallible. The Client accepts this risk inherent to the use of digital technologies."
+            }
+          ]
+        },
+        {
+          "id": "transferencia",
+          "number": "09",
+          "title": "International data transfer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "ZOLVION uses cloud and artificial intelligence service providers located outside Colombia (such as OpenAI and Meta, both in the United States). By contracting the Service, the Client authorizes the international transfer of data strictly necessary for the provision of the Service, under security standards equivalent to or higher than those required by Colombian law."
+            }
+          ]
+        },
+        {
+          "id": "conservacion",
+          "number": "10",
+          "title": "Data retention",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Personal data will be retained while a contractual relationship with the Client exists and for an additional period of thirty (30) calendar days after cancellation of the Service, after which it will be permanently deleted, unless there is a legal duty to retain it (for example, tax obligations requiring retention of billing for ten years)."
+            }
+          ]
+        },
+        {
+          "id": "cookies",
+          "number": "11",
+          "title": "Cookies and similar technologies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The ZOLVION web panel uses technical cookies necessary for the system to function (authentication, session, preferences). No advertising or third-party tracking cookies are used for marketing purposes."
+            },
+            {
+              "type": "p",
+              "text": "The embeddable chat widget may use browser local storage mechanisms (session memory, sessionStorage, or localStorage) to maintain the continuity of the user's conversation. The type and duration of storage may vary depending on the widget version and the Client's configuration. In all cases, this information is limited to what is strictly necessary for the service to function and is not used for advertising or cross-site tracking purposes."
+            },
+            {
+              "type": "p",
+              "text": "End Users may, at any time, clear their browser's local storage from the browser settings. This will reset any active conversation with the chatbot."
+            }
+          ]
+        },
+        {
+          "id": "autoridad",
+          "number": "12",
+          "title": "Control authority",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The competent authority to hear complaints related to the processing of personal data in Colombia is the Superintendencia de Industria y Comercio (SIC). The data subject may file complaints with said authority provided they have previously exhausted the internal procedure before ZOLVION, in accordance with article 16 of Law 1581 of 2012."
+            }
+          ]
+        },
+        {
+          "id": "vigencia",
+          "number": "13",
+          "title": "Validity",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This Policy enters into force as of the date indicated on the cover of this document and will remain in force as long as ZOLVION carries out its commercial activity. The databases will have a validity corresponding to the fulfillment of the purposes for which they were collected."
+            }
+          ]
+        }
+      ],
+      "seeAlsoTerms": "Looking for the Terms and Conditions?"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+---
+/**
+ * Footer — brand statement + navigation + legal.
+ */
+import { t, getLang, localizedPath } from '../../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const home = localizedPath(lang, '/');
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: `${home}#servicios`, label: tt.nav.services },
+  { href: `${home}#como-trabajamos`, label: tt.nav.how },
+  { href: `${home}#productos`, label: tt.nav.products },
+  // { href: `${home}#resenas`, label: tt.nav.reviews }, // TODO: re-enable cuando tengamos reseñas reales
+  { href: `${home}#nosotros`, label: tt.nav.about },
+  { href: `${home}#faq`, label: tt.nav.faq },
+  { href: `${home}#contacto`, label: tt.nav.contact },
+];
+---
+
+<footer class="site-footer">
+  <div class="container-page footer-grid">
+    <div class="footer-brand">
+      <img
+        src="/images/logo/zolvion-logo.svg"
+        alt={tt.brand.name}
+        width="140"
+        height="30"
+        class="footer-logo"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="footer-tagline text-gradient-accent">{tt.footer.tagline}</p>
+      <p class="footer-desc">{tt.footer.description}</p>
+    </div>
+
+    <div>
+      <h4 class="footer-heading">{tt.footer.sections.nav}</h4>
+      <ul class="footer-list">
+        {navLinks.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-heading">{tt.footer.sections.contact}</h4>
+      <ul class="footer-list">
+        <li><a href={`mailto:${tt.contact.alt.email}`}>{tt.contact.alt.email}</a></li>
+        <li><a href={`${home}#contacto`}>{tt.nav.contact}</a></li>
+      </ul>
+
+      <h4 class="footer-heading mt-6">{tt.footer.sections.legal}</h4>
+      <ul class="footer-list">
+        <li><a href={localizedPath(lang, tt.footer.legal.privacyHref)}>{tt.footer.legal.privacy}</a></li>
+        <li><a href={localizedPath(lang, tt.footer.legal.termsHref)}>{tt.footer.legal.terms}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container-page footer-bottom-inner">
+      <p>© {year} {tt.brand.name}. {tt.footer.rights}</p>
+      <p class="font-display">{tt.brand.subservicesTagline}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.25);
+    margin-top: 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+    }
+  }
+
+  .footer-brand { max-width: 420px; }
+  .footer-logo { height: 30px; width: auto; display: block; margin-bottom: 1.2rem; }
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+  }
+  .footer-desc {
+    font-size: 0.92rem;
+    color: var(--color-muted-foreground);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .footer-heading {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+  }
+
+  .footer-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+  .footer-list a {
+    color: var(--color-muted-foreground);
+    font-size: 0.92rem;
+  }
+  .footer-list a:hover { color: var(--color-foreground); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--color-border);
+  }
+  .footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--color-muted-foreground);
+    text-align: center;
+  }
+  @media (min-width: 640px) {
+    .footer-bottom-inner { flex-direction: row; text-align: left; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+/**
+ * Home — Spanish (default locale, no /es prefix).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import HowWeWork from '../components/sections/HowWeWork.astro';
+import Products from '../components/sections/Products.astro';
+// import Reviews from '../components/sections/Reviews.astro'; // TODO: re-enable cuando tengamos reseñas reales
+import About from '../components/sections/About.astro';
+import Faq from '../components/sections/Faq.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <Services />
+  <HowWeWork />
+  <Products />
+  {/* <Reviews /> — TODO: re-enable cuando tengamos reseñas reales */}
+  <About />
+  <Faq />
+  <Contact />
+</BaseLayout>

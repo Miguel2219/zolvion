@@ -1,0 +1,131 @@
+---
+/**
+ * HowWeWork — 4-step process as a vertical timeline.
+ *
+ * Layout intent: NOT a 4-up grid of equal cards (that read as
+ * generic Service tiles in the audit). Instead each step is a row
+ * with an oversized typographic step number on the left and the
+ * title + description on the right, separated by a thin vertical
+ * accent rail that runs through all 4 numbers.
+ *
+ * No card chrome — the type IS the structure. Reads as a process
+ * diagram, not as content blocks.
+ */
+import { t, getLang } from '../../i18n/ui';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+---
+
+<section class="section how-section" id="como-trabajamos">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow={tt.how.eyebrow}
+      title={tt.how.title}
+      subtitle={tt.how.subtitle}
+    />
+
+    <ol class="how-timeline">
+      {tt.how.steps.map((step, i) => (
+        <li class="how-step" data-reveal style={`--i: ${i}`}>
+          <div class="how-step-rail" aria-hidden="true">
+            <span class="how-step-number">{step.number}</span>
+            <span class="how-step-line"></span>
+          </div>
+          <div class="how-step-body">
+            <h3 class="how-step-title">{step.title}</h3>
+            <p class="how-step-desc">{step.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 880px;
+    margin-inline: auto;
+    display: grid;
+    gap: 0;
+  }
+
+  /* Each step is a 2-column row: rail (number + connector line) + body. */
+  .how-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(96px, 140px) 1fr;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  /* Rail column holds the oversized number + the vertical connector
+     that fades between steps. The line is positioned to start under
+     the number and bottom-out at the next number's top. */
+  .how-step-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-right: 0.5rem;
+  }
+  .how-step-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--color-accent);
+    /* Ghost the leading zero a touch so the digit reads first. */
+    font-variant-numeric: tabular-nums;
+  }
+  .how-step-line {
+    position: absolute;
+    right: 0.15rem; /* aligns roughly with number's right edge */
+    top: calc(clamp(2.75rem, 7vw, 4.5rem) + 0.6rem);
+    bottom: calc(-1 * clamp(1.5rem, 3vw, 2.25rem) - 0.4rem);
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 107, 0, 0.55) 0%,
+      rgba(255, 107, 0, 0.05) 100%
+    );
+  }
+  .how-step:last-child .how-step-line { display: none; }
+
+  /* Body column — type-only, no card chrome. */
+  .how-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: clamp(0.5rem, 1.5vw, 1rem);
+  }
+  .how-step-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+  .how-step-desc {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+    max-width: 58ch;
+  }
+
+  /* Subtle hairline between rows on desktop only — the type already
+     does the separation work, this is just a quiet ledger detail. */
+  @media (min-width: 720px) {
+    .how-step + .how-step {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+</style>

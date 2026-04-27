@@ -1,0 +1,53 @@
+---
+/**
+ * LanguageSwitcher — toggles between ES ("/") and EN ("/en/").
+ * Preserves the current path when switching, so hash links still work.
+ */
+import { getLang, switchLangPath, languages, type Lang } from '../../i18n/ui';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherLabel = lang === 'es' ? 'EN' : 'ES';
+const otherName = languages[otherLang];
+
+// Current pathname without origin
+const path = Astro.url.pathname;
+const targetHref = switchLangPath(path, otherLang);
+---
+
+<a
+  href={targetHref}
+  class="lang-switch"
+  aria-label={`${lang === 'es' ? 'Cambiar a' : 'Switch to'} ${otherName}`}
+  rel="alternate"
+  hreflang={otherLang}
+>
+  <Icon name="globe" size={16} />
+  <span class="font-display font-medium text-xs tracking-wider">{otherLabel}</span>
+</a>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    min-height: 40px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-muted-foreground);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+  }
+  .lang-switch:hover {
+    color: var(--color-foreground);
+    border-color: var(--color-accent);
+    background: var(--glass-bg-hover);
+  }
+</style>

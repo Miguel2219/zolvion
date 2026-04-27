@@ -1,0 +1,33 @@
+---
+/**
+ * Política de Privacidad y Tratamiento de Datos — Servicio Chatbot (ES).
+ */
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { t, getLang, localizedPath } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const L = tt.legal;
+const P = L.privacy;
+
+const doc = {
+  eyebrow: P.eyebrow,
+  title: P.title,
+  subtitle: P.subtitle,
+  metaDescription: P.metaDescription,
+  metadata: P.metadata,
+  tocLabel: L.common.tocLabel,
+  sections: P.sections,
+  footer: {
+    validFromLabel: L.common.validFromLabel,
+    validFrom: L.common.validFromValue,
+    contactLabel: L.common.contactLabel,
+    contactEmail: L.common.contactEmail,
+    seeAlsoLabel: P.seeAlsoTerms,
+    seeAlsoHref: localizedPath(lang, '/terminos'),
+    backHome: L.common.backToHome,
+  },
+};
+---
+
+<LegalLayout doc={doc} />

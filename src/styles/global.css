@@ -1,0 +1,324 @@
+@import './variables.css';
+@import './animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Base layer — resets & typography
+   ============================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    /* Body ambient: two warm orange ellipses, fixed-attached so they
+       persist as the visitor scrolls. The previous third radial used
+       `rgba(100, 60, 255, …)` violet — removed because the brand
+       palette is Committed to a single accent. Keeping the violet at
+       the body level was the regression we missed in phase A. */
+    background-image:
+      radial-gradient(
+        ellipse 80% 60% at 50% -10%,
+        rgba(255, 107, 0, 0.15),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 80% 40%,
+        rgba(255, 107, 0, 0.06),
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 0% 80%,
+        rgba(255, 107, 0, 0.05),
+        transparent 60%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--color-foreground);
+  }
+
+  h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+  h2 { font-size: clamp(1.875rem, 4vw, 3rem); }
+  h3 { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+  h4 { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+
+  p { color: var(--color-muted-foreground); }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--brand-orange);
+    color: var(--color-accent-foreground);
+  }
+}
+
+/* ============================================================
+   Components layer
+   ============================================================ */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: var(--max-content);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .section {
+    padding-block: clamp(4rem, 10vw, 7rem);
+    position: relative;
+    isolation: isolate;
+  }
+  /* Ambient orbs live behind content. Any section decorated with
+     ::before/::after orb layers uses z-index: 0 on those layers and
+     lifts its .container-page above them. */
+  .section > .container-page { position: relative; z-index: 1; }
+
+  /* Sections that use ambient orbs opt in with .section-ambient
+     (adds overflow clipping so the blurred orbs don't bleed). */
+  .section-ambient { overflow: hidden; }
+  .section-ambient::before,
+  .section-ambient::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  }
+
+  /* ---------- Glassmorphism primitive ---------------------
+     blur alone reads as "dark card" because the underlying
+     background is already dark — we need saturate() to pull
+     the ambient orange/violet hues forward through the glass
+     so the frosted effect actually registers. */
+  .glass {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-glass);
+    backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    box-shadow: var(--shadow-glass);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+
+  /* Top hairline highlight — the single strongest "glass" cue.
+     A 1px white gradient along the top edge reads as light
+     catching the bevel of a glass surface.
+     Uses ::after to avoid colliding with .gradient-border::before
+     (orange hover ring), which is applied on the same cards. */
+  .glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-interactive:hover {
+    transform: translateY(-4px);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glass-hover);
+    /* Lift above siblings so the orange ring + glow paint on top
+       instead of being partially clipped by the neighbor's box. */
+    z-index: 2;
+  }
+  .glass-interactive {
+    /* Establish stacking context so hover z-index bump doesn't
+       require promoting the whole grid. */
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Buttons ------------------------------------ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    box-shadow: 0 10px 30px -10px var(--brand-orange-glow);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    box-shadow: 0 14px 40px -8px var(--brand-orange-glow);
+  }
+
+  .btn-ghost {
+    background: var(--glass-bg);
+    color: var(--color-foreground);
+    border-color: var(--color-border-strong);
+    backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  }
+
+  .btn-ghost:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-accent);
+  }
+
+  /* ---------- Form controls ------------------------------ */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.85rem 1rem;
+    font: inherit;
+    color: var(--color-foreground);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.85rem;
+    backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background var(--duration-fast) var(--ease-out);
+  }
+
+  .field::placeholder { color: var(--color-muted-foreground); }
+  .field:hover { background: var(--glass-bg-hover); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: var(--glass-bg-hover);
+  }
+
+  textarea.field {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---------- Quiet surface ------------------------------
+     Substitute for `.glass` in sections that don't earn the full
+     glass treatment (Services, How, Products features, About).
+     Glass became wallpaper when applied to every card on the page;
+     this variant keeps a defined edge without the backdrop blur,
+     the bright top hairline, or the deep drop shadow — those signals
+     are now reserved for the surfaces where they actually pay off
+     (Plans, FAQ items, Contact form). */
+  .surface-quiet {
+    position: relative;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-glass);
+    transition:
+      background var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+  .surface-quiet-interactive:hover {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 107, 0, 0.35);
+  }
+}
+
+/* Outside @layer — beats all layered styles without !important.
+   Removes backdrop-filter from the informational contact card only. */
+.contact-alt-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

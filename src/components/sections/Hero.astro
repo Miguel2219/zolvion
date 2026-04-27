@@ -1,0 +1,124 @@
+---
+/**
+ * Hero — emotional first impression.
+ * Text sourced from i18n; never hardcoded.
+ */
+import { t, getLang, localizedPath } from '../../i18n/ui';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const home = localizedPath(lang, '/');
+---
+
+<section class="hero" id="inicio">
+  <!-- Ambient orbs -->
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+  <div class="container-page hero-inner">
+    <span class="eyebrow" data-reveal>{tt.hero.eyebrow}</span>
+
+    <h1 class="hero-title" data-reveal style="--i: 1">
+      <span class="block">{tt.hero.titleLine1}</span>
+      <span class="block hero-title-accent">{tt.hero.titleLine2}</span>
+    </h1>
+
+    <p class="hero-subtitle" data-reveal style="--i: 2">
+      {tt.hero.subtitle}
+    </p>
+
+    <div class="hero-ctas" data-reveal style="--i: 3">
+      <Button href={`${home}#servicios`} variant="primary">
+        {tt.hero.ctaPrimary}
+        <Icon name="arrow-right" size={16} />
+      </Button>
+      <Button href={`${home}#contacto`} variant="ghost">
+        {tt.hero.ctaSecondary}
+        <Icon name="arrow-right" size={16} />
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--nav-height) + 3rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    max-width: 18ch;
+    margin: 0;
+  }
+  .hero-title .block { display: block; }
+  /* Solid accent emphasis on the second line — replaces the previous
+     gradient-text trick (a flagged AI-slop pattern). Solid color +
+     weight is enough; the gradient added zero meaning. */
+  .hero-title-accent {
+    color: var(--color-accent);
+  }
+
+  .hero-subtitle {
+    max-width: 640px;
+    font-size: clamp(1rem, 1.6vw, 1.175rem);
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+    margin: 0;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  /* --- Background ambient visuals --- */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 520px;
+    height: 520px;
+    top: -80px;
+    left: -120px;
+    background: radial-gradient(circle, var(--brand-orange) 0%, transparent 65%);
+  }
+  .hero-orb-2 {
+    width: 460px;
+    height: 460px;
+    bottom: -120px;
+    right: -100px;
+    background: radial-gradient(circle, var(--brand-orange-deep) 0%, transparent 65%);
+    opacity: 0.35;
+    animation: float 10s ease-in-out infinite;
+  }
+
+</style>

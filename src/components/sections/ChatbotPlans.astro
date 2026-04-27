@@ -1,0 +1,508 @@
+---
+/**
+ * ChatbotPlans — pricing sub-section rendered inside Products.
+ * Three plans side-by-side (Widget, WhatsApp featured, Total).
+ * Each CTA opens WhatsApp with a plan-specific prefilled message.
+ */
+import { t, getLang, localizedPath } from '../../i18n/ui';
+import { buildWhatsAppHref } from '../../config/contact';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const plans = tt.products.plans;
+
+const privacyHref = localizedPath(lang, tt.footer.legal.privacyHref);
+const termsHref = localizedPath(lang, tt.footer.legal.termsHref);
+---
+
+<div class="chatbot-plans" id="chatbot-plans">
+  <div class="chatbot-plans-header" data-reveal>
+    <h3 class="chatbot-plans-title">{plans.title}</h3>
+    <span class="chatbot-plans-badge">{plans.subtitle}</span>
+  </div>
+
+  <aside class="founder-explainer" data-reveal aria-labelledby="founder-explainer-label">
+    <span class="founder-explainer-label" id="founder-explainer-label">
+      <Icon name="sparkles" size={14} class="founder-explainer-icon" />
+      {plans.founderExplainerLabel}
+    </span>
+    <p class="founder-explainer-body">{plans.founderExplainerBody}</p>
+  </aside>
+
+  <div class="chatbot-plans-grid">
+    {plans.items.map((plan, i) => {
+      const featured = plan.id === 'whatsapp';
+      // Each plan ships its own discount badge in the i18n dictionary
+      // (computed against its regular price), rendered in the top-right
+      // corner. Falls back to the global plans.discountBadge if a plan
+      // ever omits its own — today all three set it explicitly.
+      const discount = plan.discountBadge ?? plans.discountBadge;
+      return (
+        <article
+          class:list={[
+            'plan-card',
+            'glass',
+            featured && 'plan-card-featured',
+          ]}
+          data-plan={plan.id}
+          data-reveal
+          style={`--i: ${i}`}
+        >
+          {featured && (
+            <span class="plan-top-badge">{plans.popularBadge}</span>
+          )}
+          {discount && (
+            <span class="plan-discount-badge">{discount}</span>
+          )}
+
+          <header class="plan-head">
+            <h4 class="plan-name">{plan.name}</h4>
+            <p class="plan-subtitle">{plan.subtitle}</p>
+          </header>
+
+          <div class="plan-prices">
+            <span class="plan-regular-price">
+              {plan.regularPrice}<span class="plan-regular-asterisk" aria-hidden="true">*</span>
+            </span>
+            <span class="plan-founder-price">{plan.founderPrice}</span>
+            <span class="plan-founder-note">{plans.founderPriceNote}</span>
+          </div>
+
+          <ul class="plan-features">
+            {plan.features.map((f) => (
+              <li>
+                <Icon name="check" size={14} class="plan-check" />
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={buildWhatsAppHref(plan.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              'btn',
+              featured ? 'btn-primary' : 'btn-ghost',
+              'plan-cta',
+            ]}
+          >
+            {plans.ctaPlan}
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="chatbot-plans-shared" data-reveal>
+    <span class="chatbot-plans-shared-label">{plans.sharedTitle}</span>
+    <ul class="chatbot-plans-shared-list">
+      {plans.sharedItems.map((item) => (
+        <li>
+          <Icon name="check" size={14} class="chatbot-plans-shared-check" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <p class="chatbot-plans-regular-note" data-reveal>{plans.regularPriceNote}</p>
+
+  <div class="chatbot-plans-footer" data-reveal>
+    <p class="chatbot-plans-guarantee">{plans.guarantee}</p>
+    <p class="chatbot-plans-terms">
+      {lang === 'es' ? 'Al suscribirte aceptas los ' : 'By subscribing you accept the '}
+      <a href={termsHref}>{plans.termsLinkLabel}</a>
+      {lang === 'es' ? ' y la ' : ' and '}
+      <a href={privacyHref}>{plans.privacyLinkLabel}</a>
+      .
+    </p>
+  </div>
+</div>
+
+<style>
+  .chatbot-plans {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    scroll-margin-top: var(--nav-height);
+  }
+
+  /* Header: small centered title + orange badge subtitle. */
+  .chatbot-plans-header {
+    text-align: center;
+    margin-bottom: clamp(2.75rem, 5vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .chatbot-plans-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    margin: 0;
+    color: var(--color-foreground);
+    letter-spacing: -0.01em;
+  }
+  .chatbot-plans-badge {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 107, 0, 0.1);
+    border: 1px solid rgba(255, 107, 0, 0.35);
+  }
+
+  /* Founder explainer — names the actual deal: launch pricing in
+     exchange for honest feedback / reviews / case studies. Lives
+     between the section header and the plan grid so the visitor
+     understands WHY the price is special before reading the cards.
+     Soft tinted callout, not a card — should not visually compete
+     with the plan grid below. */
+  .founder-explainer {
+    max-width: 640px;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+    padding: 1.1rem 1.4rem;
+    border: 1px solid rgba(255, 107, 0, 0.32);
+    border-radius: var(--radius-glass);
+    background:
+      linear-gradient(
+        135deg,
+        rgba(255, 107, 0, 0.08) 0%,
+        rgba(255, 107, 0, 0.02) 100%
+      );
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .founder-explainer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .founder-explainer-icon {
+    flex-shrink: 0;
+  }
+  .founder-explainer-body {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-foreground);
+  }
+
+  /* "All plans include" strip — surfaces the 4 things shared
+     across plans ONCE so each card only carries what differentiates
+     it. Cuts visible bullets from 3×8=24 down to 4 shared + 3×4=16
+     (and every line is signal). Lives BELOW the cards as a
+     consolidated footnote — keeps the cards as the decision focus. */
+  .chatbot-plans-shared {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-glass);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  @media (min-width: 880px) {
+    .chatbot-plans-shared {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.85rem 1.4rem;
+    }
+  }
+  .chatbot-plans-shared-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+  .chatbot-plans-shared-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+  }
+  .chatbot-plans-shared-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--color-foreground);
+    line-height: 1.3;
+  }
+  .chatbot-plans-shared-check {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  /* Grid — mobile first: 1 column, featured plan shown FIRST
+     (via CSS order) since the "MÁS POPULAR" is the best default
+     for vertical scroll. On desktop, natural order Widget →
+     WhatsApp → Total with WhatsApp prominent in the middle. */
+  .chatbot-plans-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  .plan-card[data-plan="whatsapp"] { order: -1; }
+  .plan-card[data-plan="widget"] { order: 1; }
+  .plan-card[data-plan="total"] { order: 2; }
+
+  @media (min-width: 880px) {
+    .chatbot-plans-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .plan-card[data-plan="whatsapp"],
+    .plan-card[data-plan="widget"],
+    .plan-card[data-plan="total"] { order: 0; }
+  }
+
+  /* Card layout */
+  .plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem;
+    gap: 1.15rem;
+    z-index: 1;
+  }
+  /* Equal-height cards on desktop. With 4 differentiating bullets
+     per plan (shared list lives outside, above the grid) the cards
+     are much shorter than before; min-height keeps them aligned
+     even when one bullet wraps to a second line. */
+  @media (min-width: 880px) {
+    .plan-card { min-height: 480px; }
+  }
+
+  .plan-card-featured {
+    border: 2px solid var(--color-accent);
+    box-shadow:
+      var(--shadow-glass),
+      0 0 40px rgba(255, 107, 0, 0.18);
+    z-index: 2;
+  }
+  @media (min-width: 880px) {
+    /* Subtle lift for the featured plan on desktop so the middle
+       card visually stands above its siblings. Uses margin (not
+       transform) so the data-reveal animation's final transform
+       reset doesn't clobber the lift. */
+    .plan-card-featured {
+      margin-top: -8px;
+      margin-bottom: 8px;
+    }
+  }
+
+  /* Top "MÁS POPULAR" badge — floats above the top border. */
+  .plan-top-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-foreground);
+    background: var(--color-accent);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px -4px var(--brand-orange-glow);
+    z-index: 3;
+  }
+
+  /* Discount badge for the Total plan — top-right corner. */
+  .plan-discount-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: rgba(255, 107, 0, 0.14);
+    border: 1px solid rgba(255, 107, 0, 0.4);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    z-index: 3;
+  }
+
+  .plan-head { display: flex; flex-direction: column; gap: 0.35rem; }
+  .plan-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--color-foreground);
+    letter-spacing: -0.01em;
+  }
+  .plan-subtitle {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-muted-foreground);
+    line-height: 1.5;
+  }
+
+  /* Prices block */
+  .plan-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .plan-regular-price {
+    font-size: 0.9rem;
+    color: var(--color-muted-foreground);
+    text-decoration: line-through;
+    text-decoration-color: rgba(160, 163, 184, 0.6);
+  }
+  /* Anchor for the regular-price footnote at the bottom of the
+     section (`.chatbot-plans-regular-note`). The asterisk sits
+     OUTSIDE the line-through so it doesn't read as struck. Subtle
+     accent so it's findable without shouting. */
+  .plan-regular-asterisk {
+    display: inline-block;
+    margin-left: 0.15rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .plan-founder-price {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .plan-card-featured .plan-founder-price {
+    color: var(--color-accent);
+  }
+  .plan-founder-note {
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground);
+    letter-spacing: 0.02em;
+  }
+
+  /* Features */
+  .plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    flex: 1;
+  }
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--color-foreground);
+    line-height: 1.45;
+  }
+  .plan-check {
+    color: var(--color-accent);
+    margin-top: 3px;
+  }
+
+  /* CTA — full width at the bottom of the card.
+     The featured plan keeps the solid orange (.btn-primary). The other
+     two plans use .btn-ghost but we boost contrast here so they don't
+     get lost against the glass background — visible orange border,
+     subtle tinted fill, and clear hover state. */
+  .plan-cta {
+    width: 100%;
+    margin-top: auto;
+    justify-content: center;
+  }
+  .plan-cta :global(svg) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .plan-cta:hover :global(svg),
+  .plan-cta:focus-visible :global(svg) {
+    transform: translateX(4px);
+  }
+  /* Ghost CTA boost (Widget + Total cards). */
+  .plan-card:not(.plan-card-featured) .plan-cta {
+    background: rgba(255, 107, 0, 0.08);
+    border: 1px solid rgba(255, 107, 0, 0.55);
+    color: var(--color-foreground);
+  }
+  .plan-card:not(.plan-card-featured) .plan-cta:hover,
+  .plan-card:not(.plan-card-featured) .plan-cta:focus-visible {
+    background: rgba(255, 107, 0, 0.18);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* Regular-price implementation caveat — appears between the
+     shared strip and the footer. Asterisk-prefixed, muted, small
+     so it reads as a footnote (clarifies the regular price column,
+     doesn't compete with the founder pricing front-and-center). */
+  .chatbot-plans-regular-note {
+    margin: 0.85rem 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  /* Footer notes */
+  .chatbot-plans-footer {
+    margin-top: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .chatbot-plans-guarantee {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-muted-foreground);
+  }
+  .chatbot-plans-terms {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-muted-foreground);
+  }
+  .chatbot-plans-terms a {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 107, 0, 0.45);
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .chatbot-plans-terms a:hover {
+    color: var(--color-accent);
+  }
+</style>

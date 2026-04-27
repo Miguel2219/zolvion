@@ -1,0 +1,593 @@
+---
+/**
+ * Reviews — horizontal rail of testimonials.
+ *
+ * Desktop (≥1024px): proper carousel. Side arrows + dot
+ *   indicators, user wheel/drag scroll blocked, navigation
+ *   happens through the controls. Advance is one-card-at-a-
+ *   time so every testimonial gets a distinct position.
+ * Tablet / mobile: native touch scroll with snap — carousel
+ *   controls are hidden, user drags the rail directly.
+ * Side fades are present on every breakpoint and toggle
+ *   based on scroll position (driven by data attrs on rail).
+ */
+import { t, getLang } from '../../i18n/ui';
+import SectionHeader from '../ui/SectionHeader.astro';
+import GlassCard from '../ui/GlassCard.astro';
+import Icon from '../ui/Icon.astro';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+
+// Distinct avatar tints per card (all derive from accent var)
+const avatarHues = [
+  'linear-gradient(135deg, #ff6b00, #ff9a4d)',
+  'linear-gradient(135deg, #ff8a33, #ffb07a)',
+  'linear-gradient(135deg, #e65c00, #ff6b00)',
+  'linear-gradient(135deg, #ff6b00, #b73d00)',
+  'linear-gradient(135deg, #ff9a4d, #ff6b00)',
+];
+
+const getInitials = (name: string) =>
+  name
+    .split(' ')
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join('')
+    .toUpperCase();
+
+// Carousel math — 3 cards visible at desktop, paginate by 1.
+// Positions = items - visible + 1. With 5 items → 3 positions.
+// If items ≤ visible, there's nothing to paginate → hide controls.
+const DESKTOP_VISIBLE = 3;
+const positionCount = Math.max(
+  1,
+  tt.reviews.items.length - DESKTOP_VISIBLE + 1
+);
+const hasCarousel = positionCount > 1;
+
+const prevLabel = lang === 'es' ? 'Reseña anterior' : 'Previous review';
+const nextLabel = lang === 'es' ? 'Reseña siguiente' : 'Next review';
+const posLabel = (i: number) =>
+  lang === 'es' ? `Ir a posición ${i + 1}` : `Go to position ${i + 1}`;
+const navLabel = lang === 'es' ? 'Navegación de reseñas' : 'Reviews navigation';
+---
+
+<section class="section section-ambient reviews-section" id="resenas">
+  <div class="container-page">
+    <SectionHeader
+      eyebrow={tt.reviews.eyebrow}
+      title={tt.reviews.title}
+      subtitle={tt.reviews.subtitle}
+    />
+
+    <div class="reviews-rail" data-scroll-start="true" data-scroll-end="false">
+      {hasCarousel && (
+        <>
+          <button
+            type="button"
+            class="reviews-arrow reviews-arrow--prev"
+            aria-label={prevLabel}
+            data-action="prev"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="reviews-arrow reviews-arrow--next"
+            aria-label={nextLabel}
+            data-action="next"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </>
+      )}
+
+      <div class="reviews-scroller" role="list">
+        {tt.reviews.items.map((r, i) => (
+          <GlassCard
+            as="article"
+            interactive={true}
+            padding="lg"
+            class="review-card gradient-border"
+          >
+            <div data-reveal style={`--i: ${i}`}>
+              <div class="review-rating" aria-label={`${r.rating} / 5`}>
+                {Array.from({ length: r.rating }).map(() => (
+                  <Icon name="star" size={18} />
+                ))}
+              </div>
+              <blockquote class="review-body">
+                <span class="review-quote-mark" aria-hidden="true">"</span>
+                {r.testimonial}
+              </blockquote>
+              <footer class="review-footer">
+                <span class="review-avatar" style={`background: ${avatarHues[i % avatarHues.length]}`}>
+                  {getInitials(r.name)}
+                </span>
+                <div class="review-meta">
+                  <span class="review-name">{r.name}</span>
+                  <span class="review-role">{r.role}</span>
+                </div>
+              </footer>
+            </div>
+          </GlassCard>
+        ))}
+      </div>
+
+    </div>
+
+    {hasCarousel && (
+      <div class="reviews-dots" role="tablist" aria-label={navLabel}>
+        {Array.from({ length: positionCount }).map((_, i) => (
+          <button
+            type="button"
+            class={`reviews-dot ${i === 0 ? 'is-active' : ''}`}
+            role="tab"
+            aria-label={posLabel(i)}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-index={i}
+          ></button>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  /* Ambient orbs — warm orange on the left, soft violet on the
+     right. The cards scroll horizontally, so the orbs stay fixed
+     on the section while content slides through them. */
+  .reviews-section::before {
+    width: 540px;
+    height: 460px;
+    left: -10%;
+    top: 25%;
+    background: radial-gradient(
+      ellipse,
+      rgba(255, 107, 0, 0.24) 0%,
+      rgba(255, 107, 0, 0) 65%
+    );
+    opacity: 0.85;
+  }
+  .reviews-section::after {
+    width: 420px;
+    height: 420px;
+    right: -5%;
+    bottom: 8%;
+    background: radial-gradient(
+      circle,
+      rgba(100, 60, 255, 0.18) 0%,
+      rgba(100, 60, 255, 0) 65%
+    );
+    opacity: 0.8;
+  }
+
+  /* ---- Rail = scroller + side fades + arrows ------------
+     Rail is the positioning context for the side fades and
+     the arrow buttons. At desktop we block native scroll on
+     the scroller and drive it programmatically. */
+  .reviews-rail {
+    position: relative;
+  }
+
+  .reviews-scroller {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* outer padding absorbs hover translate + glow so cards
+       aren't clipped by the scroller edge */
+    padding: 0.5rem 0.25rem 1.25rem;
+    margin-inline: -0.25rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .reviews-scroller::-webkit-scrollbar { display: none; }
+
+  /* Base (mobile): 1.2 cards visible, slightly-taller-than-square */
+  .review-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    aspect-ratio: 5 / 6;
+    height: auto;           /* override h-full from GlassCard */
+    display: flex;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    /* 2.2 cards visible: 2 full + 0.2 peek. */
+    .review-card {
+      flex: 0 0 calc((100% - 1rem * 1.2) / 2.2);
+      aspect-ratio: 9 / 10;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* DESKTOP: 3 cards exactly, carousel mode. Native user
+       scroll is disabled — navigation goes through the
+       arrows and dots, which call scrollTo() on this same
+       element. scroll-behavior: smooth (inherited) handles
+       the motion, so transitions stay CSS-driven and free. */
+    .reviews-scroller {
+      overflow-x: hidden;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+    .review-card {
+      flex: 0 0 calc((100% - 1.25rem * 2) / 3);
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .review-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    min-height: 0;          /* allow flex children to clamp */
+    position: relative;
+  }
+
+  /* ---- Arrows (desktop only) ----------------------------
+     Circular glass buttons anchored to the rail edges.
+     box-shadow is intentionally tight (no big drop-shadow
+     blur) — the default --shadow-glass has an 8/28px dark
+     drop that bleeds sideways INTO the nearest card, which
+     reads as a "shadow line" on the card edge. We replace it
+     with a flat 1px ring + a small dark halo so the button
+     still looks floating without painting into the content.
+
+     Visibility is wired to the [disabled] attribute that the
+     script sets at the boundaries: at position 0 the prev
+     arrow fully hides, at the last position the next arrow
+     fully hides. This makes the carousel feel "intelligent"
+     (no dead controls at the edges) AND also removes the
+     arrow's visual weight from the card edge nearest to it. */
+  .reviews-arrow {
+    display: none;
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-foreground);
+    backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(180%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 2px 10px rgba(0, 0, 0, 0.25);
+    z-index: 4;          /* above cards AND fades */
+    padding: 0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    /* baseline transform is kept in every state so :active
+       and :hover can compound on top without losing the
+       vertical centering */
+    transform: translateY(-50%);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform 260ms var(--ease-out),
+      opacity 260ms var(--ease-out);
+  }
+  .reviews-arrow svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+  .reviews-arrow--prev { left: -0.75rem; }
+  .reviews-arrow--next { right: -0.75rem; }
+
+  @media (min-width: 1024px) {
+    .reviews-arrow { display: inline-flex; }
+  }
+
+  .reviews-arrow:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .reviews-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+  }
+  /* Fully hide at boundaries — opacity + pointer-events keeps
+     the transition smooth (display:none would snap). The small
+     sideways translate nudges the button off-rail so it feels
+     like it slid out rather than blinked. */
+  .reviews-arrow[disabled] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .reviews-arrow--prev[disabled] { transform: translateY(-50%) translateX(-10px); }
+  .reviews-arrow--next[disabled] { transform: translateY(-50%) translateX(10px); }
+
+  /* ---- Dots (desktop only) ------------------------------
+     Pill-shaped dots; the active one expands to a short
+     bar in the accent color so position reads at a glance. */
+  .reviews-dots {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .reviews-dots { display: flex; }
+  }
+
+  .reviews-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    background: var(--color-border-strong);
+    padding: 0;
+    cursor: pointer;
+    transition:
+      width var(--duration-base) var(--ease-out),
+      background var(--duration-base) var(--ease-out);
+  }
+  .reviews-dot:hover { background: var(--color-muted-foreground); }
+  .reviews-dot.is-active {
+    width: 28px;
+    background: var(--color-accent);
+  }
+
+  /* ---- Rating ---------------------------------------- */
+  .review-rating {
+    display: inline-flex;
+    gap: 4px;
+    color: var(--color-accent);
+    filter: drop-shadow(0 2px 6px rgba(255, 107, 0, 0.3));
+  }
+
+  /* ---- Body ------------------------------------------ */
+  .review-body {
+    position: relative;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-foreground);
+    flex: 1;
+    font-weight: 400;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 1024px) {
+    .review-body {
+      font-size: 1.05rem;
+      -webkit-line-clamp: 6;
+      line-clamp: 6;
+    }
+  }
+
+  .review-quote-mark {
+    font-family: var(--font-display);
+    font-size: 1.25em;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-right: 0.15em;
+    opacity: 0.85;
+  }
+
+  /* ---- Footer ---------------------------------------- */
+  .review-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .review-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    box-shadow:
+      0 6px 18px -4px rgba(255, 107, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  }
+  .review-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .review-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .review-role {
+    font-size: 0.8rem;
+    color: var(--color-muted-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+
+<script>
+  /**
+   * Reviews rail controller.
+   *
+   * Responsibilities, all driven by the same sync() function
+   * that runs on every scroll/resize (coalesced per animation
+   * frame):
+   *   1. Toggle data-scroll-start / data-scroll-end on the rail
+   *      so the CSS fades fade in/out at the right moments.
+   *   2. Keep the active dot in sync with the card whose left
+   *      edge is nearest to scrollLeft.
+   *   3. Toggle disabled state on the prev/next arrows at the
+   *      boundaries.
+   *
+   * Arrow/dot clicks call scrollTo() with smooth behavior —
+   * the browser's own smooth-scroll is the transition, no JS
+   * animation loop required.
+   */
+  const rails = document.querySelectorAll<HTMLElement>('.reviews-rail');
+
+  rails.forEach((rail) => {
+    const scroller = rail.querySelector<HTMLElement>('.reviews-scroller');
+    if (!scroller) return;
+
+    const prevBtn = rail.querySelector<HTMLButtonElement>('[data-action="prev"]');
+    const nextBtn = rail.querySelector<HTMLButtonElement>('[data-action="next"]');
+    // Dots live as a sibling of the rail, inside container-page.
+    const dotsContainer =
+      rail.parentElement?.querySelector<HTMLElement>('.reviews-dots') ?? null;
+    const dots = dotsContainer
+      ? Array.from(dotsContainer.querySelectorAll<HTMLButtonElement>('.reviews-dot'))
+      : [];
+
+    const cards = () => Array.from(scroller.children) as HTMLElement[];
+
+    // Threshold accounts for the scroller's 0.25rem (4px) inline
+    // padding. Without it, `scrollLeft === 0` never fires when the
+    // carousel snaps to card[0] (which sits at +4px), so the "at
+    // start" signal never latches and the left arrow stays visible.
+    const EDGE_EPS = 6;
+
+    // Use getBoundingClientRect instead of offsetLeft: offsetLeft
+    // is measured against the nearest positioned ancestor, which
+    // combined with the scroller's negative margin-inline produces
+    // off-by-a-few-pixels landings. rect coordinates are pure
+    // viewport geometry and always match what the user sees.
+    const cardOffsetInScroller = (card: HTMLElement): number => {
+      const s = scroller.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
+      return c.left - s.left + scroller.scrollLeft;
+    };
+
+    const scrollToIndex = (i: number) => {
+      const target = cards()[i];
+      if (!target) return;
+      // Clamp target to [0, maxScroll] — landing exactly at 0 for
+      // the first card ensures no left-edge crop on round-trip.
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const raw = cardOffsetInScroller(target);
+      const left = Math.max(0, Math.min(raw, maxScroll));
+      scroller.scrollTo({ left, behavior: 'smooth' });
+    };
+
+    // Nearest-card-to-current-scroll logic. If we're within
+    // EDGE_EPS of the end of scrollable range, force the last
+    // dot — otherwise snap-imprecision can leave it stuck on the
+    // previous position even though the rail is visibly at the end.
+    const currentIndex = (): number => {
+      const list = cards();
+      const maxDotIdx = Math.max(0, (dots.length || list.length) - 1);
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      if (maxScroll > 0 && scroller.scrollLeft >= maxScroll - EDGE_EPS) {
+        return maxDotIdx;
+      }
+      if (scroller.scrollLeft <= EDGE_EPS) return 0;
+
+      const sLeft = scroller.getBoundingClientRect().left;
+      let closest = 0;
+      let best = Infinity;
+      for (let i = 0; i < list.length; i++) {
+        const d = Math.abs(list[i].getBoundingClientRect().left - sLeft);
+        if (d < best) { best = d; closest = i; }
+      }
+      return Math.min(closest, maxDotIdx);
+    };
+
+    let rafId = 0;
+    const sync = () => {
+      rafId = 0;
+      const { scrollLeft, scrollWidth, clientWidth } = scroller;
+      const maxScroll = scrollWidth - clientWidth;
+      // Boundary detection uses the same epsilon as currentIndex()
+      // so the arrow state and the dot state can never disagree.
+      const atStart = scrollLeft <= EDGE_EPS;
+      const atEnd = maxScroll <= 0 || scrollLeft >= maxScroll - EDGE_EPS;
+      rail.dataset.scrollStart = String(atStart);
+      rail.dataset.scrollEnd = String(atEnd);
+
+      const i = currentIndex();
+      dots.forEach((dot, di) => {
+        const active = di === i;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (prevBtn) prevBtn.toggleAttribute('disabled', atStart);
+      if (nextBtn) nextBtn.toggleAttribute('disabled', atEnd);
+    };
+
+    const schedule = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(sync);
+    };
+
+    scroller.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+
+    prevBtn?.addEventListener('click', () => {
+      scrollToIndex(Math.max(0, currentIndex() - 1));
+    });
+    nextBtn?.addEventListener('click', () => {
+      const max = dots.length > 0 ? dots.length - 1 : cards().length - 1;
+      scrollToIndex(Math.min(max, currentIndex() + 1));
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const i = Number(dot.dataset.index);
+        if (Number.isFinite(i)) scrollToIndex(i);
+      });
+    });
+
+    // Initial sync after a frame (layout settled) and again after
+    // fonts/images might shift widths. Without the second pass the
+    // very first render can report stale geometry.
+    requestAnimationFrame(sync);
+    window.addEventListener('load', schedule, { once: true });
+  });
+</script>

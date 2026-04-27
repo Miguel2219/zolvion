@@ -1,0 +1,111 @@
+/* ============================================================
+   Zolvion — Design Tokens
+   Single source of truth for all colors, spacing, typography.
+   Components NEVER hardcode hex values — always reference vars.
+   ============================================================ */
+
+:root {
+  /* --- Brand palette ---------------------------------------- */
+  --brand-orange: #ff6b00;          /* Naranja eléctrico (acento principal) */
+  --brand-orange-bright: #ff8a33;
+  --brand-orange-deep: #e65c00;
+  --brand-orange-glow: rgba(255, 107, 0, 0.35);
+
+  /* --- Dark surface palette --------------------------------- */
+  --night-900: #05060d;             /* Fondo más profundo */
+  --night-800: #0a0a1a;             /* Fondo base (brief) */
+  --night-700: #0f1024;
+  --night-600: #141528;
+  --night-500: #1a1c33;
+  --night-400: #262944;
+
+  /* --- Semantic tokens -------------------------------------- */
+  --color-background: var(--night-800);
+  --color-surface: rgba(255, 255, 255, 0.04);       /* Glass base */
+  --color-surface-raised: rgba(255, 255, 255, 0.07);
+  --color-foreground: #f4f5fb;                       /* Texto principal */
+  --color-muted: rgba(255, 255, 255, 0.06);
+  --color-muted-foreground: #a0a3b8;                 /* Texto secundario */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  --color-accent: var(--brand-orange);
+  --color-accent-hover: var(--brand-orange-bright);
+  --color-accent-foreground: #ffffff;
+  --color-ring: var(--brand-orange);
+
+  --color-success: #22c55e;
+  --color-whatsapp: #25d366;
+
+  /* --- Glassmorphism ----------------------------------------
+     Real glass needs three signals to read as glass and not as
+     a dark card: (1) a translucent gradient that simulates
+     surface light, (2) a bright inset highlight on the top edge,
+     (3) a strong backdrop blur + saturate so whatever is behind
+     is visibly frosted. We tune all three here. */
+  --glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-hover: rgba(255, 107, 0, 0.45);
+  --blur-glass: 28px;
+  --radius-glass: 1.25rem; /* 20px */
+
+  /* --- Shadows ----------------------------------------------
+     Layered insets make the glass feel dimensional: bright hairline
+     on top (simulated light), dark hairline on bottom, outer drop.
+
+     The hover shadow intentionally avoids a long dark drop — a big
+     56px / 50% black drop darkens the adjacent card through the grid
+     gap. Instead the hover lift is driven by the orange glow + ring
+     and a short, low-opacity drop that stays within the card's own
+     bounds. Keeps neighbors visually untouched. */
+  --shadow-glass:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 8px 28px rgba(0, 0, 0, 0.32);
+  --shadow-glass-hover:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 8px 18px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(255, 107, 0, 0.32),
+    0 0 32px rgba(255, 107, 0, 0.18);
+  --shadow-glow: 0 0 48px var(--brand-orange-glow);
+
+  /* --- Typography -------------------------------------------
+     Funnel Display + Funnel Sans (Latinotype, free via Google
+     Fonts). Replaced Inter + Space Grotesk — both on impeccable's
+     reflex-reject list. Funnel ships the warmth of a Latin-American
+     foundry and avoids the SaaS-template typestack monoculture. */
+  --font-display: 'Funnel Display', 'Inter', system-ui, sans-serif;
+  --font-body: 'Funnel Sans', 'Inter', system-ui, sans-serif;
+
+  /* --- Layout ----------------------------------------------- */
+  --max-content: 1200px;
+  --nav-height: 72px;
+
+  /* --- Motion ----------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+}
+
+/* prefers-reduced-motion — respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

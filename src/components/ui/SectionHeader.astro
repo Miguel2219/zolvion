@@ -1,0 +1,32 @@
+---
+/**
+ * SectionHeader — shared eyebrow + title + subtitle block
+ * placed at the top of every main section.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  id?: string;
+}
+
+const { eyebrow, title, subtitle, align = 'center', id } = Astro.props;
+const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+---
+
+<header
+  class={`max-w-3xl ${alignClass} mb-12 md:mb-16`}
+  data-reveal
+  id={id}
+>
+  {eyebrow && <span class="eyebrow mb-5">{eyebrow}</span>}
+  <h2 class="mt-4 font-display font-semibold text-foreground">
+    <slot name="title">{title}</slot>
+  </h2>
+  {subtitle && (
+    <p class="mt-5 text-base md:text-lg leading-relaxed text-muted-foreground">
+      {subtitle}
+    </p>
+  )}
+</header>

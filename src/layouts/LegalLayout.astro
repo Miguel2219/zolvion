@@ -1,0 +1,582 @@
+---
+/**
+ * LegalLayout — Zolvion Chatbot legal documents (Terms / Privacy).
+ * Renders a full multi-section legal page with sticky TOC (desktop),
+ * collapsible TOC (mobile), scope notice, optional courtesy-translation
+ * banner (EN versions), a responsive data table, and a bottom footer
+ * with sibling-page link. Reuses BaseLayout (header/footer/WhatsApp).
+ */
+import BaseLayout from './BaseLayout.astro';
+import { getLang, localizedPath } from '../i18n/ui';
+import Icon from '../components/ui/Icon.astro';
+
+type Block =
+  | { type: 'p'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'h3'; text: string }
+  | { type: 'table'; headers: string[]; rows: string[][] };
+
+interface Section {
+  id: string;
+  number: string; // "01", "02"...
+  title: string;
+  blocks: Block[];
+}
+
+interface Doc {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  metadata: string[]; // chips: version / valid from / location or compliance
+  scopeNotice?: string;
+  tocLabel: string;
+  sections: Section[];
+  acceptance?: { title: string; items: string[] };
+  footer: {
+    validFromLabel: string;
+    validFrom: string;
+    contactLabel: string;
+    contactEmail: string;
+    seeAlsoLabel: string;
+    seeAlsoHref: string;
+    backHome: string;
+  };
+  courtesyNotice?: { text: string; originalLabel: string; originalHref: string };
+  metaDescription: string;
+}
+
+interface Props {
+  doc: Doc;
+}
+
+const { doc } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const home = localizedPath(lang, '/');
+---
+
+<BaseLayout title={`${doc.title} — Zolvion`} description={doc.metaDescription} noIndex>
+  <article class="legal-page">
+    <div class="container-page">
+      <a href={home} class="back-link">
+        <Icon name="arrow-right" size={14} class="flip" />
+        <span>{doc.footer.backHome}</span>
+      </a>
+
+      <header class="legal-header">
+        <span class="eyebrow">{doc.eyebrow}</span>
+        <h1 class="legal-title">{doc.title}</h1>
+        <p class="legal-subtitle">{doc.subtitle}</p>
+        <ul class="legal-meta" aria-label="metadata">
+          {doc.metadata.map((m) => <li>{m}</li>)}
+        </ul>
+      </header>
+
+      {doc.courtesyNotice && (
+        <aside class="courtesy-notice" role="note">
+          <Icon name="globe" size={18} />
+          <p>
+            <strong>IMPORTANT NOTICE:</strong> {doc.courtesyNotice.text}
+            {' '}
+            <a href={doc.courtesyNotice.originalHref}>{doc.courtesyNotice.originalLabel}</a>.
+          </p>
+        </aside>
+      )}
+
+      {doc.scopeNotice && (
+        <aside class="scope-notice" role="note">
+          <Icon name="sparkles" size={20} />
+          <p>{doc.scopeNotice}</p>
+        </aside>
+      )}
+
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label={doc.tocLabel}>
+          <details class="toc-details">
+            <summary>
+              <span>{doc.tocLabel}</span>
+              <Icon name="chevron-down" size={16} class="toc-chev" />
+            </summary>
+            <ol class="toc-list">
+              {doc.sections.map((s) => (
+                <li>
+                  <a href={`#${s.id}`} data-toc-link={s.id}>
+                    <span class="toc-num">{s.number}</span>
+                    <span class="toc-title">{s.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+
+        <div class="legal-body">
+          {doc.sections.map((section) => (
+            <section id={section.id} class="legal-section">
+              <h2>
+                <span class="sec-num">{section.number}.</span>
+                <span>{section.title}</span>
+              </h2>
+              {section.blocks.map((block) => {
+                if (block.type === 'p') return <p>{block.text}</p>;
+                if (block.type === 'h3') return <h3>{block.text}</h3>;
+                if (block.type === 'list')
+                  return (
+                    <ul class="legal-list">
+                      {block.items.map((it) => (
+                        <li>
+                          <Icon name="check" size={14} class="li-check" />
+                          <span>{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                if (block.type === 'table')
+                  return (
+                    <div class="data-table-wrap">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            {block.headers.map((h) => (
+                              <th scope="col">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {block.rows.map((row) => (
+                            <tr>
+                              {row.map((cell, i) => (
+                                <td data-label={block.headers[i]}>{cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                return null;
+              })}
+            </section>
+          ))}
+
+          {doc.acceptance && (
+            <section class="legal-section acceptance">
+              <h2><span>{doc.acceptance.title}</span></h2>
+              <ul class="legal-list">
+                {doc.acceptance.items.map((it) => (
+                  <li>
+                    <Icon name="check" size={14} class="li-check" />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <footer class="legal-doc-footer">
+            <p>
+              <strong>{doc.footer.validFromLabel}</strong> {doc.footer.validFrom}
+            </p>
+            <p>
+              <strong>{doc.footer.contactLabel}</strong>{' '}
+              <a href={`mailto:${doc.footer.contactEmail}`}>{doc.footer.contactEmail}</a>
+            </p>
+            <p>
+              <a href={doc.footer.seeAlsoHref} class="see-also">
+                {doc.footer.seeAlsoLabel}
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </p>
+            <a href={home} class="btn btn-ghost back-cta">
+              <Icon name="arrow-right" size={14} class="flip" />
+              {doc.footer.backHome}
+            </a>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    // TOC: smooth scroll + highlight active section on scroll.
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+    if (links.length && 'IntersectionObserver' in window) {
+      const sections = Array.from(links)
+        .map((l) => document.getElementById(l.dataset.tocLink!))
+        .filter((el): el is HTMLElement => !!el);
+      const byId = new Map<string, HTMLAnchorElement>();
+      links.forEach((l) => byId.set(l.dataset.tocLink!, l));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              links.forEach((l) => l.classList.remove('is-active'));
+              byId.get(e.target.id)?.classList.add('is-active');
+            }
+          }
+        },
+        { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+    min-height: 100dvh;
+    scroll-padding-top: var(--nav-height);
+  }
+
+  /* Anchors should clear the fixed header */
+  :global(html) { scroll-padding-top: calc(var(--nav-height) + 1rem); }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--color-muted-foreground);
+    margin-bottom: 2.25rem;
+    transition: color var(--duration-fast) var(--ease-out), gap var(--duration-fast) var(--ease-out);
+  }
+  .back-link:hover { color: var(--color-accent); gap: 0.7rem; }
+  .back-link :global(.flip) { transform: rotate(180deg); }
+
+  .legal-header {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+  .legal-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0 0.5rem;
+    color: var(--color-foreground);
+  }
+  .legal-subtitle {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    color: var(--color-muted-foreground);
+  }
+  .legal-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .legal-meta li {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 107, 0, 0.08);
+    border: 1px solid rgba(255, 107, 0, 0.28);
+  }
+
+  /* Courtesy translation notice (EN only) */
+  .courtesy-notice,
+  .scope-notice {
+    max-width: 880px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-glass);
+    border-left: 4px solid var(--color-accent);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 107, 0, 0.12) 0%,
+      rgba(255, 107, 0, 0.03) 100%
+    );
+    color: var(--color-foreground);
+  }
+  .courtesy-notice :global(svg),
+  .scope-notice :global(svg) {
+    color: var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .courtesy-notice p,
+  .scope-notice p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-muted-foreground);
+  }
+  .courtesy-notice strong,
+  .scope-notice strong {
+    color: var(--color-foreground);
+  }
+  .courtesy-notice a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Two-column layout: sticky TOC + content */
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .legal-layout {
+      grid-template-columns: 240px minmax(0, 760px);
+      gap: 3rem;
+      justify-content: center;
+    }
+  }
+
+  /* TOC — collapsible by default (mobile/tablet), sticky on desktop */
+  .legal-toc {
+    min-width: 0;
+  }
+  .toc-details {
+    border-radius: var(--radius-glass);
+    background: var(--glass-bg, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .toc-details[open] summary .toc-chev { transform: rotate(180deg); }
+  .toc-details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .toc-details summary::-webkit-details-marker { display: none; }
+  .toc-chev {
+    color: var(--color-muted-foreground);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0.25rem 0.5rem 0.75rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .toc-list a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--color-muted-foreground);
+    line-height: 1.35;
+    transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .toc-list a:hover { color: var(--color-foreground); background: rgba(255, 107, 0, 0.06); }
+  .toc-list a.is-active {
+    color: var(--color-accent);
+    background: rgba(255, 107, 0, 0.1);
+  }
+  .toc-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.75rem;
+    min-width: 1.6rem;
+    color: var(--color-accent);
+  }
+  .toc-title { flex: 1; }
+
+  @media (min-width: 1024px) {
+    .legal-toc {
+      position: sticky;
+      top: calc(var(--nav-height) + 1.5rem);
+      align-self: start;
+      max-height: calc(100dvh - var(--nav-height) - 2rem);
+      overflow-y: auto;
+    }
+    .toc-details { background: transparent; border: none; border-left: 1px solid var(--color-border); border-radius: 0; }
+    .toc-details summary { padding: 0 0 0.75rem 1rem; cursor: default; }
+    .toc-details summary .toc-chev { display: none; }
+    .toc-details[open],
+    .toc-details { /* always open on desktop */ }
+    .toc-details:not([open]) .toc-list { display: flex; }
+    .toc-list { padding: 0; }
+    .toc-list a { padding: 0.45rem 1rem; border-left: 2px solid transparent; border-radius: 0; margin-left: -1px; }
+    .toc-list a.is-active { border-left-color: var(--color-accent); background: transparent; }
+  }
+
+  /* Body */
+  .legal-body {
+    min-width: 0;
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 760px;
+  }
+
+  .legal-section {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
+  }
+  .legal-section:first-of-type { padding-top: 0.5rem; }
+  .legal-section:last-of-type { border-bottom: none; }
+
+  .legal-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .sec-num {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.95em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .legal-section h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin: 1.5rem 0 0.6rem;
+    letter-spacing: -0.005em;
+  }
+
+  .legal-section p {
+    margin: 0 0 1rem;
+    color: var(--color-muted-foreground);
+  }
+  .legal-section p strong { color: var(--color-foreground); }
+
+  .legal-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .legal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--color-muted-foreground);
+    line-height: 1.6;
+  }
+  .li-check { color: var(--color-accent); margin-top: 6px; flex-shrink: 0; }
+
+  /* Data table (Privacy — section 3) */
+  .data-table-wrap {
+    margin: 1rem 0 1.5rem;
+    border-radius: var(--radius-glass);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .data-table thead th {
+    background: rgba(255, 107, 0, 0.14);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .data-table tbody td {
+    padding: 0.85rem 1rem;
+    color: var(--color-muted-foreground);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  /* Responsive table — stacked card layout on mobile */
+  @media (max-width: 640px) {
+    .data-table thead { display: none; }
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table tr {
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.6rem 0;
+    }
+    .data-table tbody td {
+      padding: 0.35rem 1rem;
+      border: none;
+    }
+    .data-table tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.15rem;
+    }
+  }
+
+  /* Acceptance block — emphasized */
+  .acceptance h2 { color: var(--color-accent); }
+
+  /* Legal doc footer */
+  .legal-doc-footer {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-muted-foreground);
+  }
+  .legal-doc-footer p { margin: 0; }
+  .legal-doc-footer strong { color: var(--color-foreground); font-weight: 600; }
+  .legal-doc-footer a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .see-also {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .back-cta {
+    margin-top: 1rem;
+    align-self: flex-start;
+    gap: 0.5rem;
+  }
+  .back-cta :global(.flip) { transform: rotate(180deg); }
+</style>
