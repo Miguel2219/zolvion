@@ -304,7 +304,9 @@
       "privacy": "Privacy policy",
       "privacyHref": "/privacy",
       "terms": "Terms & conditions",
-      "termsHref": "/terms"
+      "termsHref": "/terms",
+      "dataDeletion": "Data deletion",
+      "dataDeletionHref": "/data-deletion"
     },
     "rights": "All rights reserved."
   },
@@ -325,6 +327,7 @@
     "courtesyNotice": {
       "terms": "This is a courtesy English translation of the original Spanish version. In case of any discrepancy between versions, the Spanish version shall legally prevail. You can view the original Spanish version at",
       "privacy": "This is a courtesy English translation of the original Spanish version. In case of any discrepancy between versions, the Spanish version shall legally prevail. You can view the original Spanish version at",
+      "dataDeletion": "This is a courtesy English translation of the original Spanish version. In case of any discrepancy between versions, the Spanish version shall legally prevail. You can view the original Spanish version at",
       "originalLabel": "the Spanish version"
     },
     "terms": {
@@ -1044,6 +1047,244 @@
         }
       ],
       "seeAlsoTerms": "Looking for the Terms and Conditions?"
+    },
+    "dataDeletion": {
+      "eyebrow": "Legal",
+      "title": "Personal Data Deletion",
+      "subtitle": "Zolvion Chatbot Service",
+      "metaDescription": "Procedure to request deletion of your personal data in the Zolvion Chatbot Service, in compliance with Colombian Law 1581 of 2012.",
+      "validFromValue": "29 May 2026",
+      "metadata": [
+        "Version 1.0 · in force since 29 May 2026 · Law 1581/2012"
+      ],
+      "requestActions": {
+        "emailLabel": "Compose request email",
+        "emailSubject": "Personal data deletion request",
+        "emailBody": "Hi Zolvion,\n\nI'd like to request the deletion of my personal data associated with the Chatbot Service.\n\nInformation to verify my identity:\n- Full name:\n- Identity document number:\n- Email:\n- Phone or WhatsApp (if applicable):\n- If I am an End User, name of the business or site where I interacted with the chatbot:\n\nData I'm asking to delete (describe here: all information, a specific conversation, a specific data point):\n\n\nAttached: a copy of my identity document to verify my identity.\n\nThank you.",
+        "whatsappLabel": "Reach out on WhatsApp",
+        "whatsappMessage": "Hi Zolvion, I'd like to request the deletion of my personal data.",
+        "note": "Opens your mail client with the subject and required fields prefilled. If you'd rather write it yourself, follow the steps below."
+      },
+      "sections": [
+        {
+          "id": "scope",
+          "number": "01",
+          "title": "Scope and data controller",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This page describes the procedure for requesting deletion of personal data processed by ZOLVION in the Chatbot Service. It applies both to Clients who contract the service and to End Users who interact with a chatbot operated by one of our Clients."
+            },
+            {
+              "type": "p",
+              "text": "This procedure is governed by Colombian Law 1581 of 2012, Decree 1377 of 2013 and other applicable Colombian regulations on personal data processing, and forms an integral part of Zolvion's Privacy Policy."
+            },
+            {
+              "type": "p",
+              "text": "The data controller of personal data is:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "ZOLVION, Miguel Paba",
+                "Citizenship ID No. 1092731430",
+                "Commercial Registration No. 49563, Cámara de Comercio de Ocaña",
+                "Domicile: Ocaña, Norte de Santander, Colombia",
+                "Email: hola@zolvion.com",
+                "Phone: +57 313 858 7389"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "requesters",
+          "number": "02",
+          "title": "Who can request deletion",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The following parties may submit a personal data deletion request:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Active or former Zolvion Clients, with respect to the data associated with their account and operation.",
+                "End Users who interacted with a chatbot operated by a Zolvion Client, with respect to their conversations and personal data collected during that interaction.",
+                "Duly accredited legal representatives or successors of the data subject."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In any case, you must verify your identity so that Zolvion can address the request in a secure and verifiable manner."
+            }
+          ]
+        },
+        {
+          "id": "how-to-request",
+          "number": "03",
+          "title": "How to request deletion",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "To start, send an email to hola@zolvion.com. Use the shortcuts below or follow the manual steps that match your case."
+            },
+            {
+              "type": "h3",
+              "text": "If you are a Zolvion Client"
+            },
+            {
+              "type": "p",
+              "text": "You are a business that contracted the Chatbot Service. Include in your email:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Subject: Personal data deletion request.",
+                "Business name and tax ID (or identity document tied to the contract).",
+                "Email registered to your account.",
+                "What data you are asking to delete: your entire account, uploaded documents, conversations with your End Users, or a specific subset."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "If you are an End User"
+            },
+            {
+              "type": "p",
+              "text": "You chatted with a chatbot operated by a Zolvion Client. Include in your email:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Subject: Personal data deletion request.",
+                "Full name and identity document number (national ID, passport or equivalent).",
+                "Email, phone, or WhatsApp you used when interacting with the chatbot.",
+                "Name of the business or site where you interacted with the chatbot.",
+                "What data you are asking to delete: all information, a specific conversation, a specific data point."
+              ]
+            },
+            {
+              "type": "h3",
+              "text": "Identity verification"
+            },
+            {
+              "type": "p",
+              "text": "Attach a clear photo or scan of your identity document (national ID, passport or equivalent). Without verification we cannot delete personal data: we need to confirm the request comes from the data subject."
+            },
+            {
+              "type": "p",
+              "text": "This step follows article 15 of Colombian Law 1581 of 2012, which requires verifying the data subject's identity before acting on their data."
+            },
+            {
+              "type": "p",
+              "text": "Only Miguel Paba, the data controller at Zolvion, accesses the attachment. It is used solely to validate the request and is deleted as soon as verification is on record, within a maximum of fifteen (15) business days from the closure of the procedure."
+            },
+            {
+              "type": "p",
+              "text": "Once we receive the request, we will confirm by email within a maximum of two (2) business days that it is being processed and, if necessary, we will ask for additional information to correctly identify the associated data."
+            }
+          ]
+        },
+        {
+          "id": "what-data",
+          "number": "04",
+          "title": "What data gets deleted",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Upon request by the data subject, Zolvion permanently deletes the following information, to the extent that it is under Zolvion's processing:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Personal identification data (name, email, phone, document number).",
+                "Complete content of the conversations held with the chatbot.",
+                "When the Client closes their account: documents uploaded to the platform (manuals, catalogs, FAQs).",
+                "Session metadata (date, time, duration, session identifiers).",
+                "Admin panel credentials and access tokens, in the case of Clients."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Deletion is permanent and irreversible: once completed, the data cannot be recovered."
+            }
+          ]
+        },
+        {
+          "id": "exceptions",
+          "number": "05",
+          "title": "Legal exceptions",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some data cannot be deleted while a legal or contractual obligation to retain it remains in force. Specifically:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Billing information and accounting receipts: mandatory retention for ten (10) years, in accordance with article 28 of the Colombian Code of Commerce and DIAN tax regulations.",
+                "Data required to comply with tax, accounting or fraud prevention obligations.",
+                "Information necessary to address judicial proceedings or formal requests from a competent authority.",
+                "Anonymized or aggregated data with no possibility of re identification, which may be retained for statistical purposes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In these cases, the data is restricted to the strictly applicable legal use and is automatically deleted once the legal retention period expires."
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "number": "06",
+          "title": "Response time and deletion time",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "In accordance with article 15 of Law 1581 of 2012, Zolvion will respond to the request within a maximum of fifteen (15) business days counted from the day following the date the request was received."
+            },
+            {
+              "type": "p",
+              "text": "If for technical or operational reasons it is not possible to complete the deletion within that period, we will inform you of the reasons and the date on which it will be carried out, which in no case will exceed an additional thirty (30) calendar days."
+            },
+            {
+              "type": "p",
+              "text": "For End Users who interact with a Client's chatbot, Zolvion will also notify the corresponding Client so that they can fulfill their own duty as Data Controller, in accordance with the law."
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "number": "07",
+          "title": "Deletion confirmation and escalation",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Once the deletion is executed, you will receive a confirmation by email from hola@zolvion.com, indicating the data that was deleted and the date of the operation."
+            },
+            {
+              "type": "p",
+              "text": "If you do not receive a response within the indicated terms, or if you consider that your request was not properly addressed, you can escalate the case via WhatsApp to +57 313 858 7389, including the reference code we sent you when confirming the start of the procedure."
+            }
+          ]
+        },
+        {
+          "id": "authority",
+          "number": "08",
+          "title": "Control authority",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If after exhausting the internal procedure you consider that your rights were not respected, you may file a complaint with the Superintendencia de Industria y Comercio (SIC), the Colombian authority competent in matters of personal data protection, in accordance with article 16 of Law 1581 of 2012."
+            },
+            {
+              "type": "p",
+              "text": "More information about the procedure and the available channels is available on the SIC's official website: https://www.sic.gov.co."
+            }
+          ]
+        }
+      ],
+      "seeAlsoPrivacy": "Looking for the Privacy Policy?"
     }
   }
 }

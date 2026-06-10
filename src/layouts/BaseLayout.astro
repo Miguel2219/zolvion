@@ -14,20 +14,27 @@ interface Props {
   title?: string;
   description?: string;
   noIndex?: boolean;
+  /** Per-page hreflang siblings. Defaults to the localized home page. */
+  altLangPaths?: { es?: string; en?: string };
 }
 
 const lang = getLang(Astro.currentLocale);
 const tt = t(lang);
 
-const { title = tt.meta.title, description = tt.meta.description, noIndex = false } = Astro.props;
+const {
+  title = tt.meta.title,
+  description = tt.meta.description,
+  noIndex = false,
+  altLangPaths,
+} = Astro.props;
 
 const siteOrigin = Astro.site?.origin ?? '';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zolvion.com');
 
 // Alternate language URLs for hreflang
 const altPaths = {
-  es: localizedPath('es', '/'),
-  en: localizedPath('en', '/'),
+  es: altLangPaths?.es ?? localizedPath('es', '/'),
+  en: altLangPaths?.en ?? localizedPath('en', '/'),
 };
 ---
 

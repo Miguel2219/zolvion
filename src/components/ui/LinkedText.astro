@@ -1,0 +1,130 @@
+---
+/**
+ * LinkedText — render legal-doc body text with auto-linked tokens.
+ *
+ * Recognises three patterns that appear in the legal JSONs and turns
+ * them into proper affordances:
+ *   - emails (mailto:)
+ *   - https URLs (new tab)
+ *   - the canonical Zolvion WhatsApp number, formatted exactly as
+ *     "+57 313 858 7389" (wa.me deep link, new tab)
+ *
+ * Anything else passes through unchanged.
+ *
+ * Used by LegalLayout for paragraphs, list items, and table cells. The
+ * link style intentionally matches `.legal-doc-footer a` so anchors
+ * read consistently from header to footer of the doc.
+ */
+import { WHATSAPP_NUMBER } from '../../config/contact';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+type Segment =
+  | { type: 'text'; value: string }
+  | { type: 'link'; value: string; href: string; external: boolean };
+
+const URL_RE = /https?:\/\/[A-Za-z0-9.-]+(?:\/[^\s)]*)?/g;
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const PHONE_RE = /\+57 313 858 7389/g;
+const TRAILING_PUNCT = /[.,;:)]+$/;
+
+function linkify(input: string): Segment[] {
+  type Raw = { kind: 'url' | 'email' | 'phone'; start: number; end: number; value: string };
+  const matches: Raw[] = [];
+
+  const collect = (kind: Raw['kind'], re: RegExp) => {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(input)) !== null) {
+      matches.push({ kind, start: m.index, end: m.index + m[0].length, value: m[0] });
+    }
+  };
+  collect('url', URL_RE);
+  collect('email', EMAIL_RE);
+  collect('phone', PHONE_RE);
+
+  matches.sort((a, b) => a.start - b.start);
+
+  // Drop overlapping matches; first match (lowest start) wins.
+  const picked: Raw[] = [];
+  let lastEnd = 0;
+  for (const m of matches) {
+    if (m.start >= lastEnd) {
+      picked.push(m);
+      lastEnd = m.end;
+    }
+  }
+
+  const out: Segment[] = [];
+  let cursor = 0;
+  for (const m of picked) {
+    if (m.start > cursor) out.push({ type: 'text', value: input.slice(cursor, m.start) });
+
+    // Sentence punctuation can stick to URLs/emails. Peel it off so
+    // the link's visible text and href don't carry the trailing comma.
+    let value = m.value;
+    let tail = '';
+    const trailing = TRAILING_PUNCT.exec(value);
+    if (trailing) {
+      tail = trailing[0];
+      value = value.slice(0, value.length - tail.length);
+    }
+
+    let href: string;
+    let external: boolean;
+    if (m.kind === 'email') {
+      href = `mailto:${value}`;
+      external = false;
+    } else if (m.kind === 'phone') {
+      href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      external = true;
+    } else {
+      href = value;
+      external = true;
+    }
+
+    out.push({ type: 'link', value, href, external });
+    if (tail) out.push({ type: 'text', value: tail });
+    cursor = m.end;
+  }
+  if (cursor < input.length) out.push({ type: 'text', value: input.slice(cursor) });
+  return out;
+}
+
+const segments = linkify(text);
+---
+
+<>
+  {segments.map((seg) =>
+    seg.type === 'text' ? (
+      seg.value
+    ) : seg.external ? (
+      <a class="legal-link" href={seg.href} target="_blank" rel="noopener noreferrer">{seg.value}</a>
+    ) : (
+      <a class="legal-link" href={seg.href}>{seg.value}</a>
+    )
+  )}
+</>
+
+<style>
+  .legal-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color var(--duration-fast) var(--ease-out);
+    word-break: break-word;
+  }
+  .legal-link:hover {
+    color: var(--color-accent-hover, var(--brand-orange-bright));
+  }
+  .legal-link:focus-visible {
+    outline: 2px solid var(--color-ring, var(--color-accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+</style>

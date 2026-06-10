@@ -1,0 +1,72 @@
+---
+/**
+ * Personal Data Deletion — Chatbot Service (EN).
+ * Courtesy translation; Spanish version prevails.
+ *
+ * Section 03 ("how-to-request") receives an injected `actions` block
+ * after the intro paragraph: one prefilled mailto and one WhatsApp
+ * deeplink. Mirrors the Spanish page.
+ */
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { t, getLang, localizedPath } from '../../i18n/ui';
+import { buildWhatsAppHref } from '../../config/contact';
+
+const lang = getLang(Astro.currentLocale);
+const tt = t(lang);
+const L = tt.legal as any;
+const D = L.dataDeletion;
+const A = D.requestActions;
+
+const mailtoHref =
+  `mailto:${L.common.contactEmail}` +
+  `?subject=${encodeURIComponent(A.emailSubject)}` +
+  `&body=${encodeURIComponent(A.emailBody)}`;
+
+const actionsBlock = {
+  type: 'actions' as const,
+  items: [
+    { label: A.emailLabel, href: mailtoHref, variant: 'primary' as const },
+    { label: A.whatsappLabel, href: buildWhatsAppHref(A.whatsappMessage), variant: 'ghost' as const, external: true },
+  ],
+  note: A.note,
+};
+
+// Inject the actions block right after the intro paragraph in the
+// "how-to-request" section, before the required-fields checklist.
+const sections = D.sections.map((section: any) => {
+  if (section.id !== 'how-to-request') return section;
+  const blocks = [...section.blocks];
+  blocks.splice(1, 0, actionsBlock);
+  return { ...section, blocks };
+});
+
+const doc = {
+  eyebrow: D.eyebrow,
+  title: D.title,
+  subtitle: D.subtitle,
+  metaDescription: D.metaDescription,
+  metadata: D.metadata,
+  tocLabel: L.common.tocLabel,
+  sections,
+  courtesyNotice: {
+    text: L.courtesyNotice.dataDeletion,
+    originalLabel: L.courtesyNotice.originalLabel,
+    originalHref: '/eliminacion-de-datos',
+  },
+  footer: {
+    validFromLabel: L.common.validFromLabel,
+    validFrom: D.validFromValue,
+    contactLabel: L.common.contactLabel,
+    contactEmail: L.common.contactEmail,
+    seeAlsoLabel: D.seeAlsoPrivacy,
+    seeAlsoHref: localizedPath(lang, '/privacy'),
+    backHome: L.common.backToHome,
+  },
+  altLangPaths: {
+    es: '/eliminacion-de-datos',
+    en: '/en/data-deletion',
+  },
+};
+---
+
+<LegalLayout doc={doc} />
